@@ -2,199 +2,466 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#18191a">
-  <title>мирра андреева</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎾</text></svg>">
+  <title>wta rally court lab</title>
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: -apple-system, blinkmacsystemfont, sans-serif; background: #f0f2f5; margin: 0; padding: 14px; color: #1c1e21; }
-    .app { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; }
-    .badge { padding: 4px 10px; border-radius: 12px; font-weight: 600; font-size: 12px; background: #e7f5ff; color: #1971c2; }
-    .player-info { margin: 14px 0; }
-    .player-name { font-size: 22px; font-weight: bold; margin: 0; }
-    .sub-info { color: #65676b; font-size: 13px; margin-top: 4px; }
-    .video-box { background: #18191a; color: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .video-label { font-size: 12px; font-weight: bold; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .video-title { font-size: 13px; color: #e4e6eb; margin-bottom: 10px; line-height: 1.4; }
-    .play-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #242526 0%, #1c1e21 100%); border: 1px solid #3a3b3c; border-radius: 12px; padding: 18px 14px; text-decoration: none; color: #fff; }
-    .play-circle { width: 48px; height: 48px; border-radius: 50%; background: #0077ff; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 8px; }
-    .play-circle.live { background: #ff3b30; }
-    .play-caption { font-size: 13px; font-weight: 600; text-align: center; }
-    .play-sub { font-size: 11px; color: #8a8d91; margin-top: 4px; text-align: center; }
-    .placeholder-box { width: 100%; height: 85px; border-radius: 10px; background: #242526; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 12px; color: #8a8d91; }
-    .section-title { font-size: 16px; font-weight: bold; margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: center; }
-    .card { background: #f8f9fa; padding: 12px; border-radius: 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.45; }
-    .card-next { background: #fff9db; border: 1px solid #ffe066; }
-    .win { border-left: 4px solid #28a745; }
-    .loss { border-left: 4px solid #dc3545; }
-    .muted { color: #868e96; font-size: 12px; }
+    :root {
+      --wta-purple: #2e0046;
+      --wta-purple-dark: #1b0029;
+      --wta-purple-light: #4a0a6e;
+      --wta-green: #00cd5a;
+      --wta-yellow: #e5ff00;
+      --wta-ivory: #fafaf5;
+      --wta-card: #ffffff;
+      --wta-border: #e2d9eb;
+      --wta-text: #1c0529;
+      --wta-muted: #6b5878;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background-color: var(--wta-ivory); color: var(--wta-text); }
+    header {
+      background: linear-gradient(135deg, var(--wta-purple-dark) 0%, var(--wta-purple) 100%);
+      color: #fff;
+      padding: 22px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--wta-green);
+      position: relative;
+      overflow: hidden;
+    }
+    .tennis-ball-bg {
+      position: absolute;
+      right: 250px;
+      top: 5px;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 0 14px rgba(229, 255, 0, 0.45));
+    }
+    .brand-block { display: flex; align-items: center; gap: 14px; z-index: 2; }
+    .wta-badge {
+      background: var(--wta-green);
+      color: var(--wta-purple-dark);
+      font-weight: 900;
+      font-style: italic;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 19px;
+      transform: skewx(-10deg);
+    }
+    .logo-title { font-size: 24px; font-weight: 800; }
+    .logo-sub { font-size: 13px; color: var(--wta-green); font-weight: 600; }
+    .balance-box {
+      background: rgba(27, 0, 41, 0.9);
+      border: 2px solid var(--wta-green);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 2;
+    }
+    .balance-box span { color: var(--wta-green); font-size: 20px; margin-left: 6px; }
+    nav { display: flex; gap: 12px; background: var(--wta-purple-dark); padding: 12px 32px; }
+    nav button {
+      background: transparent;
+      color: #d8c8e3;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    nav button.active {
+      background: var(--wta-green);
+      color: var(--wta-purple-dark);
+      border-color: var(--wta-green);
+    }
+    .container { max-width: 1140px; margin: 26px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    .hidden { display: none !important; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .api-status { font-size: 13px; color: var(--wta-purple); font-weight: 600; margin-bottom: 14px; background: #f2eaf7; padding: 10px 14px; border-radius: 6px; border-left: 4px solid var(--wta-green); }
+    .api-btn {
+      background: var(--wta-purple);
+      color: var(--wta-green);
+      border: 1px solid var(--wta-green);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .match-card {
+      background: var(--wta-card);
+      border: 1px solid var(--wta-border);
+      border-left: 5px solid var(--wta-purple);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(46, 0, 70, 0.05);
+    }
+    .tour-tag {
+      display: inline-block;
+      background: #f2eaf7;
+      color: var(--wta-purple);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .players { font-size: 17px; font-weight: 800; }
+    .surface-note { font-size: 12px; color: var(--wta-muted); margin-top: 3px; }
+    .odds-group { display: flex; gap: 10px; }
+    .odd-btn {
+      background: #f6f2fa;
+      color: var(--wta-purple);
+      border: 2px solid #dfd3ea;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      min-width: 88px;
+      text-align: center;
+    }
+    .odd-btn.selected { background: var(--wta-green); color: var(--wta-purple-dark); border-color: var(--wta-green); }
+    .odd-btn small { display: block; font-size: 11px; font-weight: 600; }
+    .coupon {
+      background: var(--wta-purple);
+      color: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      height: fit-content;
+      border-top: 4px solid var(--wta-green);
+    }
+    .coupon h3 { margin-top: 0; color: var(--wta-green); border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
+    .selected-box { background: var(--wta-purple-dark); padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; white-space: pre-line; }
+    .coupon input {
+      width: 100%; padding: 11px; border-radius: 8px; border: 2px solid var(--wta-purple-light);
+      background: var(--wta-purple-dark); color: #fff; font-size: 16px; font-weight: bold;
+    }
+    .quick-chips { display: flex; gap: 6px; margin: 8px 0 12px; }
+    .chip-btn { flex: 1; background: var(--wta-purple-light); color: #fff; border: none; padding: 6px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+    .place-btn { width: 100%; background: var(--wta-green); color: var(--wta-purple-dark); border: none; padding: 13px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 15px; margin-top: 10px; }
+    .sim-btn { width: 100%; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .history-item { background: var(--wta-purple-dark); padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid #a389b5; white-space: pre-line; }
+    .win { border-left-color: var(--wta-green); }
+    .lose { border-left-color: #ff4d6d; }
+    .academy-card {
+      background: var(--wta-card); border: 1px solid var(--wta-border); border-top: 4px solid var(--wta-purple);
+      border-radius: 12px; padding: 24px; margin-bottom: 20px; line-height: 1.65;
+    }
+    .academy-card h2, .academy-card h3 { color: var(--wta-purple); margin-top: 0; }
+    .formula-box {
+      background: #f5effa; border-left: 4px solid var(--wta-green); padding: 14px 18px;
+      margin: 14px 0; font-family: monospace; font-size: 14px; color: var(--wta-purple-dark); white-space: pre-line;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px; }
+    .calc-grid input { width: 100%; padding: 10px; margin-top: 6px; background: var(--wta-ivory); border: 2px solid var(--wta-border); border-radius: 8px; font-weight: bold; }
+    .prob-bar-wrap { margin-top: 16px; background: #e9e0f0; height: 28px; border-radius: 14px; overflow: hidden; display: flex; font-size: 12px; font-weight: 800; }
+    .prob-p1 { background: var(--wta-purple); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .prob-p2 { background: var(--wta-green); color: var(--wta-purple-dark); display: flex; align-items: center; justify-content: center; }
   </style>
+    @media (max-width: 768px) {
+      header { flex-direction: column; text-align: center; gap: 14px; padding: 18px 16px; }
+      .tennis-ball-bg { right: -15px; top: -15px; width: 70px; height: 70px; opacity: 0.5; }
+      nav { padding: 10px 16px; }
+      nav button { flex: 1; padding: 10px 8px; font-size: 13px; }
+      .grid { grid-template-columns: 1fr; }
+      .match-card { flex-direction: column; align-items: stretch; gap: 12px; }
+      .odds-group { display: grid; grid-template-columns: 1fr 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <strong>🎾 трекер: андреева</strong>
-      <span class="badge">@tennis_bolshe</span>
+
+<header>
+  <svg class="tennis-ball-bg" viewbox="0 0 120 120">
+    <circle cx="60" cy="60" r="54" fill="#e5ff00"></circle>
+    <path d="M 22 22 C 52 46, 52 74, 22 98" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path>
+    <path d="M 98 22 C 68 46, 68 74, 98 98" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path>
+  </svg>
+  <div class="brand-block">
+    <div class="wta-badge">wta</div>
+    <div>
+      <div class="logo-title">rally court lab</div>
+      <div class="logo-sub">симулятор линий wta и школа букмекерской аналитики</div>
+    </div>
+  </div>
+  <div class="balance-box">банк:<span id="balance">10000</span> монет</div>
+</header>
+
+<nav>
+  <button id="tab-line" class="active" onclick="switchtab('line')">линия матчей wta</button>
+  <button id="tab-academy" onclick="switchtab('academy')">академия расчетов букмекера</button>
+</nav>
+<div class="container">
+  <div id="view-line" class="grid">
+    <div>
+      <div class="section-header">
+        <h3 style="margin:0; color:var(--wta-purple);">реальная линия wta</h3>
+        <button class="api-btn" onclick="loadrealapi()">обновить линию (api)</button>
+      </div>
+      <div id="api-status" class="api-status">подключение к api...</div>
+      <div id="matches-list"></div>
     </div>
 
-    <div class="player-info">
-      <h1 class="player-name">мирра андреева</h1>
-      <div class="sub-info">канал «больше! | теннис» • автослежение за видео</div>
-    </div>
-
-    <!-- окошко 1: прямая трансляция -->
-    <div class="video-box">
-      <div class="video-label">
-        <span style="color: #ff4d4f;">🔴 1. прямой эфир</span>
-        <span style="color: #8a8d91;">@tennis_bolshe</span>
+    <div class="coupon">
+      <h3>купон прогноза</h3>
+      <div id="selected-bet" class="selected-box">нажми на коэффициент рядом с теннисисткой</div>
+      <input type="number" id="bet-amount" placeholder="сумма ставки" min="10">
+      <div class="quick-chips">
+        <button class="chip-btn" onclick="addamount(100)">+100</button>
+        <button class="chip-btn" onclick="addamount(500)">+500</button>
+        <button class="chip-btn" onclick="addamount(1000)">+1000</button>
+        <button class="chip-btn" onclick="setallin()">ва-банк</button>
       </div>
-      <div id="live-title" class="video-title">проверка эфиров...</div>
-      <div id="live-player-box">
-        <div class="placeholder-box">сейчас активного эфира с андреевой нет — кнопка появится сама при старте матча</div>
+      <div style="font-size:14px; display:flex; justify-content:space-between;">
+        <span>возможный выигрыш:</span>
+        <b id="potential-win" style="color:var(--wta-green);">0 монет</b>
       </div>
-    </div>
-
-    <!-- окошко 2: последнее видео с андреевой -->
-    <div class="video-box">
-      <div class="video-label">
-        <span style="color: #4dabf7;">📼 2. запись последнего матча</span>
-        <span style="color: #8a8d91;">@tennis_bolshe</span>
-      </div>
-      <div id="replay-title" class="video-title">загрузка последнего видео с андреевой...</div>
-      <div id="replay-player-box">
-        <a id="replay-link" href="https://vk.com" target="_blank" rel="noopener" class="play-card">
-          <div class="play-circle">▶</div>
-          <div class="play-caption">открыть последнее видео</div>
-          <div class="play-sub">сразу откроется найденный ролик в вк</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="section-title">
-      <span>📅 ближайшие матчи</span>
-      <button onclick="init_app()" style="border:none; background:none; cursor:pointer; font-size:14px;">🔄</button>
-    </div>
-    <div id="upcoming-list">
-      <div class="card card-next">
-        <strong>🗓 12 ноября, 04:10 (местн.)</strong><br>
-        мирра андреева — арина соболенко<br>
-        <span class="muted">итоговый турнир wta • групповой этап</span>
-      </div>
-    </div>
-
-    <div class="section-title">📊 прошедшие игры</div>
-    <div id="past-list">
-      <div class="card win">
-        <strong>✅ победа (6:4, 6:0)</strong> • vs элина свитолина<br>
-        <span class="muted">итоговый турнир wta • 10 ноября</span>
-      </div>
-      <div class="card loss">
-        <strong>❌ поражение (5:7, 4:6)</strong> • vs чжэн циньвэнь<br>
-        <span class="muted">wta 1000 пекин • финал</span>
-      </div>
-      <div class="card win">
-        <strong>✅ победа (6:2, 6:2)</strong> • vs никола бартунькова<br>
-        <span class="muted">wta 1000 пекин • полуфинал</span>
-      </div>
-      <div class="card win">
-        <strong>✅ победа (7:6, 7:6)</strong> • vs екатерина александрова<br>
-        <span class="muted">wta 1000 пекин • 1/4 финала</span>
-      </div>
+      <button class="place-btn" onclick="placebet()">заключить пари</button>
+      <button class="sim-btn" onclick="simulateresults()">рассчитать сыгранные матчи</button>
+      <h4 style="margin-bottom:6px; margin-top:22px; color:var(--wta-green);">мои купоны</h4>
+      <div id="history-list"></div>
     </div>
   </div>
 
-  <script>
-    async function load_saved_video() {
-      try {
-        // читаем свежую ссылку, которую нашел робот github actions
-        const res = await fetch("video.json?t=" + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
+  <div id="view-academy" class="hidden">
+    <div class="academy-card">
+      <h2>урок 1. как букмекеры превращают шансы на корте в коэффициенты</h2>
+      <p>настоящий букмекер не угадывает победителя. он оценивает вероятность победы каждой теннисистки обыкновенной дробью и переводит её в коэффициент по формуле:</p>
+      <div class="formula-box">честный коэффициент = 1 / вероятность победы (обыкновенной дробью)</div>
+      <p><b>пример 1 (равные соперницы):</b> шанс каждой на победу равен <b>1/2</b>. делим 1 на 1/2 и получаем честный коэффициент <b>2.00</b>.</p>
+      <p><b>пример 2 (фаворит и аутсайдер):</b> аналитики считают, что теннисистка выиграет в <b>3/4</b> матчей. её честный коэффициент — <b>4/3</b> (примерно 1.33). у соперницы шанс <b>1/4</b>, значит её честный коэффициент — <b>4.00</b>.</p>
+    </div>
 
-        if (data.live_url) {
-          document.getElementById("live-title").textContent = data.live_title;
-          document.getElementById("live-player-box").innerHTML = `
-            <a href="${data.live_url}" target="_blank" rel="noopener" class="play-card">
-              <div class="play-circle live">🔴</div>
-              <div class="play-caption">открыть прямой эфир</div>
-              <div class="play-sub">прямой переход на трансляцию в вк</div>
-            </a>`;
+    <div class="academy-card">
+      <h2>урок 2. скрытая комиссия конторы (маржа)</h2>
+      <p>если бы букмекер давал честные коэффициенты 2.00 и 2.00, он бы работал в ноль. поэтому оба коэффициента занижают так, чтобы сумма их обратных дробей стала больше единицы:</p>
+      <div class="formula-box">маржа = (1 / кф_п1 + 1 / кф_п2) - 1</div>
+      <p>вместо 2.00 и 2.00 в линию ставят <b>1.90</b> и <b>1.90</b>. разница сверх единицы (около <b>1/20</b> или 5%) — это комиссия букмекера, которую он забирает при любом исходе.</p>
+    </div>
+
+    <div class="academy-card">
+      <h2>урок 3. как искать ошибки букмекера (валуйные ставки)</h2>
+      <p>опытные аналитики сравнивают свою оценку матча с оценкой конторы. ставка считается выгодной на дистанции, если выполняется неравенство:</p>
+      <div class="formula-box">коэффициент букмекера * твоя оценка вероятности (дробью) > 1</div>
+      <p>например, на победу мирры андреевой дают <b>2.20</b>, но ты оцениваешь её реальный шанс на победу как <b>1/2</b>. проверяем: <b>2.20 * 1/2 = 1.10</b> (больше 1) — коэффициент завышен, ставка выгодная.</p>
+    </div>
+
+    <div class="academy-card">
+      <h3>интерактивный тренажер аналитика: разбор реального матча</h3>
+      <p>введи любые два коэффициента (на п1 и п2), чтобы очистить линию от комиссии и увидеть реальные шансы теннисисток в обыкновенных дробях:</p>
+      <div class="calc-grid">
+        <div><label><b>коэффициент на п1:</b></label><input type="number" id="calc-k1" value="1.65" step="0.05" oninput="calculatebookie()"></div>
+        <div><label><b>коэффициент на п2:</b></label><input type="number" id="calc-k2" value="2.25" step="0.05" oninput="calculatebookie()"></div>
+      </div>
+      <div class="prob-bar-wrap">
+        <div id="bar-p1" class="prob-p1" style="width: 58%;">п1</div>
+        <div id="bar-p2" class="prob-p2" style="width: 42%;">п2</div>
+      </div>
+      <div class="formula-box" id="calc-output" style="margin-top:16px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let balance = 10000;
+  let currentselection = null;
+  const bets = new Array();
+
+  const fallbackmatches = new Array(
+    { id: 1, tour: "the six • инчхон (25 дек)", surface: "хард • 1/4 финала • naver arena", p1: "ига свёртек", p2: "жасмин паолини", k1: 1.28, k2: 3.75 },
+    { id: 2, tour: "the six • инчхон (25 дек)", surface: "хард • 1/4 финала • naver arena", p1: "арина соболенко", p2: "наоми осака", k1: 1.52, k2: 2.55 },
+    { id: 3, tour: "the six • инчхон (26 дек)", surface: "хард • 1/2 финала • мирра андреева (№2 wta)", p1: "мирра андреева", p2: "свёртек / паолини", k1: 2.05, k2: 1.78 },
+    { id: 4, tour: "the six • инчхон (26 дек)", surface: "хард • 1/2 финала • елена рыбакина (№1 wta)", p1: "елена рыбакина", p2: "соболенко / осака", k1: 1.85, k2: 1.95 }
+  );
+
+  let matches = fallbackmatches.slice();
+
+  function rendermatches() {
+    const list = document.getElementById("matches-list");
+    list.replaceChildren();
+    matches.forEach(function(m) {
+      const card = document.createElement("div");
+      card.className = "match-card";
+      const info = document.createElement("div");
+      const tag = document.createElement("div");
+      tag.className = "tour-tag";
+      tag.textContent = m.tour;
+      const pl = document.createElement("div");
+      pl.className = "players";
+      pl.textContent = m.p1 + " — " + m.p2;
+      const surf = document.createElement("div");
+      surf.className = "surface-note";
+      surf.textContent = m.surface;
+      info.append(tag, pl, surf);
+
+      const group = document.createElement("div");
+      group.className = "odds-group";
+
+      const btn1 = document.createElement("button");
+      btn1.className = "odd-btn" + (currentselection && currentselection.matchid === m.id && currentselection.side === 1 ? " selected" : "");
+      const sm1 = document.createElement("small");
+      sm1.textContent = "п1";
+      btn1.append(sm1, document.createTextNode(m.k1.toFixed(2)));
+      btn1.onclick = function() { selectodd(m.id, 1); };
+
+      const btn2 = document.createElement("button");
+      btn2.className = "odd-btn" + (currentselection && currentselection.matchid === m.id && currentselection.side === 2 ? " selected" : "");
+      const sm2 = document.createElement("small");
+      sm2.textContent = "п2";
+      btn2.append(sm2, document.createTextNode(m.k2.toFixed(2)));
+      btn2.onclick = function() { selectodd(m.id, 2); };
+
+      group.append(btn1, btn2);
+      card.append(info, group);
+      list.append(card);
+    });
+  }
+
+  function selectodd(matchid, side) {
+    const m = matches.find(function(x) { return x.id === matchid; });
+    if (!m) return;
+    const odd = side === 1 ? m.k1 : m.k2;
+    const winnername = side === 1 ? m.p1 : m.p2;
+    currentselection = { matchid: matchid, side: side, match: m.p1 + " — " + m.p2, pick: winnername, odd: odd };
+    document.getElementById("selected-bet").textContent = "матч: " + currentselection.match + "\nисход: победа " + winnername + " (кф " + odd.toFixed(2) + ")";
+    rendermatches();
+    updatepotential();
+  }
+
+  function addamount(val) {
+    const input = document.getElementById("bet-amount");
+    input.value = Math.min(balance, (parseFloat(input.value) || 0) + val);
+    updatepotential();
+  }
+
+  function setallin() {
+    document.getElementById("bet-amount").value = balance;
+    updatepotential();
+  }
+
+  document.getElementById("bet-amount").addEventListener("input", updatepotential);
+
+  function updatepotential() {
+    const amt = parseFloat(document.getElementById("bet-amount").value) || 0;
+    document.getElementById("potential-win").textContent = (currentselection && amt > 0) ? Math.round(amt * currentselection.odd) + " монет" : "0 монет";
+  }
+  function placebet() {
+    const amt = parseFloat(document.getElementById("bet-amount").value);
+    if (!currentselection) return alert("сначала выбери коэффициент в линии матчей!");
+    if (!amt || amt <= 0 || amt > balance) return alert("проверь сумму ставки.");
+    balance -= amt;
+    document.getElementById("balance").textContent = balance;
+    bets.unshift({ match: currentselection.match, pick: currentselection.pick, odd: currentselection.odd, amount: amt, status: "ожидает" });
+    currentselection = null;
+    document.getElementById("selected-bet").textContent = "пари принято! выбери следующий матч";
+    document.getElementById("bet-amount").value = "";
+    rendermatches();
+    updatepotential();
+    renderhistory();
+  }
+
+  function simulateresults() {
+    let settled = false;
+    bets.forEach(function(b) {
+      if (b.status === "ожидает") {
+        settled = true;
+        if (Math.random() < (1 / b.odd)) {
+          b.status = "выигрыш";
+          balance += Math.round(b.amount * b.odd);
         } else {
-          document.getElementById("live-title").textContent = data.live_title;
+          b.status = "проигрыш";
         }
+      }
+    });
+    if (!settled) return alert("нет активных ставок для расчета.");
+    document.getElementById("balance").textContent = balance;
+    renderhistory();
+  }
 
-        if (data.replay_url) {
-          document.getElementById("replay-title").textContent = data.replay_title;
-          document.getElementById("replay-link").href = data.replay_url;
-        }
-      } catch (e) {}
+  function renderhistory() {
+    const h = document.getElementById("history-list");
+    h.replaceChildren();
+    bets.forEach(function(b) {
+      const item = document.createElement("div");
+      item.className = "history-item" + (b.status === "выигрыш" ? " win" : (b.status === "проигрыш" ? " lose" : ""));
+      item.textContent = b.match + "\nвыбор: " + b.pick + " (кф " + b.odd.toFixed(2) + ") • " + b.amount + " мон.\nитог: " + b.status;
+      h.append(item);
+    });
+  }
+
+  async function loadrealapi() {
+    const statusbox = document.getElementById("api-status");
+    statusbox.textContent = "сервер запрашивает реальные матчи wta...";
+    try {
+      const res = await fetch("/api/wta");
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error);
+
+      if (data.games && data.games.length > 0) {
+        matches = data.games.map(function(g, idx) {
+          const dt = new Date(g.time).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+          return {
+            id: idx + 100,
+            tour: g.tour,
+            surface: "начало: " + dt + " • букмекер: " + g.bookie,
+            p1: g.p1,
+            p2: g.p2,
+            k1: g.k1,
+            k2: g.k2
+          };
+        });
+        statusbox.textContent = "онлайн: загружено реальных матчей wta (" + matches.length + ")";
+      } else {
+        matches = fallbackmatches.slice();
+        statusbox.textContent = "api подключен! сейчас в туре пауза (активных линий 0) — показаны ближайшие матчи 25–26 декабря";
+      }
+      rendermatches();
+    } catch (err) {
+      matches = fallbackmatches.slice();
+      rendermatches();
+      statusbox.textContent = "нет связи с сервером api (" + err.message + ") — показаны матчи 25–26 декабря";
     }
+  }
 
-    async function load_tennis_data() {
-      const up_el = document.getElementById("upcoming-list");
-      const past_el = document.getElementById("past-list");
-      const target_url = "https://espn.com";
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 
-      try {
-        const res = await fetch(target_url);
-        if (!res.ok) return;
-        const data = await res.json();
+  function calculatebookie() {
+    const k1 = parseFloat(document.getElementById("calc-k1").value);
+    const k2 = parseFloat(document.getElementById("calc-k2").value);
+    const out = document.getElementById("calc-output");
+    if (!k1 || !k2 || k1 <= 1 || k2 <= 1) { out.textContent = "введи коэффициенты больше 1.00"; return; }
+    const implied1 = 1 / k1, implied2 = 1 / k2, total = implied1 + implied2;
+    const margin = (total - 1) * 100;
+    const truep1 = implied1 / total, truep2 = implied2 / total;
+    const n1 = Math.round(truep1 * 100), d1 = gcd(n1, 100), frac1 = (n1 / d1) + "/" + (100 / d1);
+    const n2 = Math.round(truep2 * 100), d2 = gcd(n2, 100), frac2 = (n2 / d2) + "/" + (100 / d2);
+    const pct1 = Math.round(truep1 * 100), pct2 = 100 - pct1;
+    document.getElementById("bar-p1").style.width = pct1 + "%";
+    document.getElementById("bar-p1").textContent = "п1 (" + frac1 + ")";
+    document.getElementById("bar-p2").style.width = pct2 + "%";
+    document.getElementById("bar-p2").textContent = "п2 (" + frac2 + ")";
+    out.textContent = "• скрытая комиссия (маржа) букмекера: " + margin.toFixed(2) + "%\n• чистый шанс победы п1 (без маржи): " + frac1 + " (честный кф: " + (1 / truep1).toFixed(2) + ")\n• чистый шанс победы п2 (без маржи): " + frac2 + " (честный кф: " + (1 / truep2).toFixed(2) + ")";
+  }
 
-        let upcoming_html = "";
-        let past_html = "";
+  function switchtab(tab) {
+    document.getElementById("view-line").classList.toggle("hidden", tab !== "line");
+    document.getElementById("view-academy").classList.toggle("hidden", tab !== "academy");
+    document.getElementById("tab-line").classList.toggle("active", tab === "line");
+    document.getElementById("tab-academy").classList.toggle("active", tab === "academy");
+  }
 
-        for (const ev of (data.events || [])) {
-          const tournament = ev.name || "wta";
-          for (const group of (ev.groupings || [])) {
-            for (const match of (group.competitions || [])) {
-              const comps = match.competitors || [];
-              const has_andreeva = comps.some(c =>
-                c.athlete?.displayName?.toLowerCase().includes("andreeva")
-              );
-              if (!has_andreeva) continue;
-
-              const p1 = comps[0]?.athlete?.displayName || "";
-              const p2 = comps[1]?.athlete?.displayName || "";
-              const state = match.status?.type?.state || "pre";
-              const dt = new Date(match.date).toLocaleString("ru-RU", {
-                day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
-              });
-
-              if (state === "pre" || state === "in") {
-                upcoming_html += `
-                  <div class="card card-next">
-                    <strong>${state === "in" ? "🔴 идет сейчас" : "🗓 " + dt}</strong><br>
-                    ${p1} — ${p2}<br>
-                    <span class="muted">${tournament}</span>
-                  </div>`;
-              } else if (state === "post") {
-                const me = comps.find(c => c.athlete?.displayName?.toLowerCase().includes("andreeva"));
-                const is_win = me?.winner === true;
-                past_html += `
-                  <div class="card ${is_win ? "win" : "loss"}">
-                    <strong>${is_win ? "✅ победа" : "❌ поражение"}</strong> • ${p1} — ${p2}<br>
-                    <span class="muted">${tournament} • ${dt}</span>
-                  </div>`;
-              }
-            }
-          }
-        }
-
-        if (upcoming_html) up_el.innerHTML = upcoming_html;
-        if (past_html) past_el.innerHTML = past_html;
-      } catch (e) {}
-    }
-
-    function init_app() {
-      load_saved_video();
-      load_tennis_data();
-    }
-
-    init_app();
-  </script>
+  rendermatches();
+  calculatebookie();
+  loadrealapi();
+</script>
 </body>
 </html>
