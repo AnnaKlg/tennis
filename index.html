@@ -165,7 +165,6 @@
     .prob-bar-wrap { margin-top: 16px; background: #e9e0f0; height: 28px; border-radius: 14px; overflow: hidden; display: flex; font-size: 12px; font-weight: 800; }
     .prob-p1 { background: var(--wta-purple); color: #fff; display: flex; align-items: center; justify-content: center; }
     .prob-p2 { background: var(--wta-green); color: var(--wta-purple-dark); display: flex; align-items: center; justify-content: center; }
-  </style>
     @media (max-width: 768px) {
       header { flex-direction: column; text-align: center; gap: 14px; padding: 18px 16px; }
       .tennis-ball-bg { right: -15px; top: -15px; width: 70px; height: 70px; opacity: 0.5; }
@@ -176,7 +175,7 @@
       .odds-group { display: grid; grid-template-columns: 1fr 1fr; }
       .calc-grid { grid-template-columns: 1fr; }
     }
-
+  </style>
 </head>
 <body>
 
@@ -402,7 +401,7 @@
     const statusbox = document.getElementById("api-status");
     statusbox.textContent = "сервер запрашивает реальные матчи wta...";
     try {
-      const res = await fetch("/api/wta");
+      const response = await fetch('https://the-odds-api.com');
       const data = await res.json();
       if (!data.ok) throw new Error(data.error);
 
