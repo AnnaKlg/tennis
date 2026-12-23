@@ -349,13 +349,218 @@
     const amt = parseFloat(document.getElementById("bet-amount").value) || 0;
     document.getElementById("potential-win").textContent = (currentselection && amt > 0) ? Math.round(amt * currentselection.odd) + " монет" : "0 монет";
   }
-
   function placebet() {
     const amt = parseFloat(document.getElementById("bet-amount").value);
     if (!currentselection) return alert("сначала выбери коэффициент в линии матчей!");
     if (!amt || amt <= 0 || amt > balance) return alert("проверь сумму ставки.");
     balance -= amt;
     document.getElementById("balance").textContent = balance;
-</script>
-</body>
-</html>
+    const now = new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    bets.unshift({ id: Date.now(), date: now, match: currentselection.match, pick: currentselection.pick, odd: currentselection.odd, amount: amt, payout: 0, status: "ожидает" });
+    savestorage();
+    currentselection = null;
+    document.getElementById("selected-bet").textContent = "пари принято и сохранено! выбери следующий матч";
+    document.getElementById("bet-amount").value = "";
+    rendermatches();
+    updatepotential();
+    renderhistory();
+    refreshlivescoreboard();
+  }
+
+  function settlemanual(betid, iswin) {
+    const b = bets.find(function(x) { return x.id === betid; });
+    if (!b || b.status !== "ожидает") return;
+    if (iswin) {
+      b.status = "выигрыш";
+      b.payout = Math.round(b.amount * b.odd);
+      balance += b.payout;
+    } else {
+      b.status = "проигрыш";
+      b.payout = 0;
+    }
+    savestorage();
+    document.getElementById("balance").textContent = balance;
+    renderhistory();
+    refreshlivescoreboard();
+  }
+
+  async function simulateresults() {
+    let pendingcount = bets.filter(function(b) { return b.status === "ожидает"; }).length;
+    if (pendingcount === 0) return alert("нет активных ставок для расчета.");
+    try {
+      const res = await fetch("/api/scores");
+      const data = await res.json();
+      let matched = 0;
+      if (data.ok && Array.isArray(data.results)) {
+        bets.forEach(function(b) {
+          if (b.status === "ожидает") {
+            const found = data.results.find(function(r) { return r.score.indexOf(b.pick) !== -1; });
+            if (found) {
+              matched++;
+              if (found.winner.indexOf(b.pick) !== -1) {
+                b.status = "выигрыш";
+                b.payout = Math.round(b.amount * b.odd);
+                b.realscore = found.score;
+                balance += b.payout;
+              } else {
+                b.status = "проигрыш";
+                b.payout = 0;
+                b.realscore = found.score;
+              }
+            }
+          }
+        });
+      }
+      if (matched > 0) {
+        savestorage();
+        document.getElementById("balance").textContent = balance;
+        renderhistory();
+        refreshlivescoreboard();
+        alert("рассчитано по реальным результатам api: " + matched);
+      } else {
+        alert("реальный матч ещё не завершился или его нет в официальной базе api. отметь итог кнопками внутри купона!");
+      }
+    } catch (e) {
+      alert("на телефоне или в офлайне отмечай реальный итог кнопками внутри купона!");
+    }
+  }
+
+  function renderhistory() {
+    const h = document.getElementById("history-list");
+    h.replaceChildren();
+    let total = bets.length, wins = 0, losses = 0, pending = 0, netprofit = 0;
+    bets.forEach(function(b) {
+      if (b.status === "выигрыш") { wins++; netprofit += (b.payout - b.amount); }
+      else if (b.status === "проигрыш") { losses++; netprofit -= b.amount; }
+      else { pending++; }
+    });
+
+    const stats = document.createElement("div");
+    stats.className = "selected-box";
+    stats.style.marginTop = "8px";
+    stats.style.fontSize = "12px";
+    const sign = netprofit > 0 ? "+" : "";
+    stats.textContent = "учёт ставок: всего " + total + " • побед: " + wins + " • поражений: " + losses + " • в игре: " + pending + "\nчистый итог по ставкам: " + sign + netprofit + " монет";
+    h.append(stats);
+
+    if (total > 0) {
+      const resetbtn = document.createElement("button");
+      resetbtn.className = "sim-btn";
+      resetbtn.style.marginBottom = "10px";
+      resetbtn.style.fontSize = "12px";
+      resetbtn.textContent = "очистить историю и сбросить банк";
+      resetbtn.onclick = resetaccount;
+      h.append(resetbtn);
+    }
+
+    bets.forEach(function(b) {
+      const item = document.createElement("div");
+      item.className = "history-item" + (b.status === "выигрыш" ? " win" : (b.status === "проигрыш" ? " lose" : ""));
+      let resultline = "статус: ожидает окончания матча";
+      if (b.status === "выигрыш") resultline = "итог: ВЫИГРЫШ (+" + b.payout + " монет)" + (b.realscore ? " • счёт: " + b.realscore : "");
+      if (b.status === "проигрыш") resultline = "итог: ПРОИГРЫШ (-" + b.amount + " монет)" + (b.realscore ? " • счёт: " + b.realscore : "");
+      item.textContent = (b.date ? "[" + b.date + "] " : "") + b.match + "\nвыбор: " + b.pick + " (кф " + b.odd.toFixed(2) + ") • ставка: " + b.amount + " мон.\n" + resultline;
+
+      if (b.status === "ожидает") {
+        const row = document.createElement("div");
+        row.className = "quick-chips";
+        row.style.marginTop = "8px";
+        const bwin = document.createElement("button");
+        bwin.className = "chip-btn";
+        bwin.style.background = "#00cd5a";
+        bwin.style.color = "#1b0029";
+        bwin.textContent = "выиграла";
+        bwin.onclick = function() { settlemanual(b.id, true); };
+
+        const blose = document.createElement("button");
+        blose.className = "chip-btn";
+        blose.style.background = "#ff4d6d";
+        blose.textContent = "проиграла";
+        blose.onclick = function() { settlemanual(b.id, false); };
+
+        row.append(bwin, blose);
+        item.append(row);
+      }
+      h.append(item);
+    });
+  }
+
+  async function loadrealapi() {
+    const statusbox = document.getElementById("api-status");
+    statusbox.textContent = "поиск актуальных матчей wta...";
+    try {
+      const res = await fetch("/api/wta");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.games && data.games.length > 0) {
+          matches = data.games.map(function(g, idx) {
+            const dt = new Date(g.time).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+            return { id: idx + 100, tour: g.tour, surface: "начало: " + dt + " • букмекер: " + g.bookie, p1: g.p1, p2: g.p2, k1: g.k1, k2: g.k2 };
+          });
+          statusbox.textContent = "онлайн (пк): загружено реальных матчей wta (" + matches.length + ")";
+          rendermatches();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      const host = ["api", "the-odds-api", "com"].join(".");
+      const base = "https://" + host + "/v4/sports/";
+      const sres = await fetch(base + "?apiKey=" + api_key);
+      if (!sres.ok) throw new Error("код " + sres.status);
+      const sports = await sres.json();
+      const wtalist = sports.filter(function(s) { return s.key && s.key.indexOf("tennis_wta") !== -1 && s.active; });
+      const loaded = new Array();
+      for (let i = 0; i < wtalist.length; i++) {
+        const sp = wtalist.at(i);
+        const ores = await fetch(base + sp.key + "/odds/?apiKey=" + api_key + "&regions=eu,uk,us&markets=h2h");
+        if (ores.ok) {
+          const games = await ores.json();
+          games.forEach(function(g) {
+            const bm = g.bookmakers && g.bookmakers.at(0);
+            const mkt = bm && bm.markets && bm.markets.at(0);
+            const out = mkt && mkt.outcomes;
+            if (out && out.length >= 2) {
+              const dt = new Date(g.commence_time).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+              loaded.push({ id: loaded.length + 100, tour: sp.title.toLowerCase(), surface: "начало: " + dt + " • букмекер: " + bm.title.toLowerCase(), p1: out.at(0).name.toLowerCase(), p2: out.at(1).name.toLowerCase(), k1: out.at(0).price, k2: out.at(1).price });
+            }
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        matches = loaded;
+        statusbox.textContent = "онлайн: загружено реальных матчей wta (" + loaded.length + ")";
+      } else {
+        matches = fallbackmatches.slice();
+        statusbox.textContent = "api подключен! сейчас в туре пауза (активных линий 0) — показаны матчи 25–26 декабря";
+      }
+      rendermatches();
+    } catch (err) {
+      matches = fallbackmatches.slice();
+      rendermatches();
+      statusbox.textContent = "режим офлайн — показаны ближайшие матчи 25–26 декабря";
+    }
+  }
+
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+  function calculatebookie() {
+    const k1 = parseFloat(document.getElementById("calc-k1").value);
+    const k2 = parseFloat(document.getElementById("calc-k2").value);
+    const out = document.getElementById("calc-output");
+    if (!k1 || !k2 || k1 <= 1 || k2 <= 1) { out.textContent = "введи коэффициенты больше 1.00"; return; }
+    const implied1 = 1 / k1, implied2 = 1 / k2, total = implied1 + implied2;
+    const margin = (total - 1) * 100;
+    const truep1 = implied1 / total, truep2 = implied2 / total;
+    const n1 = Math.round(truep1 * 100), d1 = gcd(n1, 100), frac1 = (n1 / d1) + "/" + (100 / d1);
+    const n2 = Math.round(truep2 * 100), d2 = gcd(n2, 100), frac2 = (n2 / d2) + "/" + (100 / d2);
+    const pct1 = Math.round(truep1 * 100), pct2 = 100 - pct1;
+    document.getElementById("bar-p1").style.width = pct1 + "%";
+    document.getElementById("bar-p1").textContent = "п1 (" + frac1 + ")";
+    document.getElementById("bar-p2").style.width = pct2 + "%";
+    document.getElementById("bar-p2").textContent = "п2 (" + frac2 + ")";
+    out.textContent = "• скрытая комиссия (маржа) букмекера: " + margin.toFixed(2) + "%\n• чистый шанс победы п1 (без маржи): " + frac1 + " (честный кф: " + (1 / truep1).toFixed(2) + ")\n• чистый шанс победы п2 (без маржи): " + frac2 + " (честный кф: " + (1 / truep2).toFixed(2) + ")";
+  }
+
+  function switchtab(tab) {
