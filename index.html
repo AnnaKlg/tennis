@@ -206,24 +206,26 @@ r.innerHTML="<div><small style='color:#e5ff00;font-weight:bold'>демо-эфи�
 b.append(r);
 }
 async function loadapi(){
-const s=document.getElementById("astat");s.textContent="поиск матчей wta...";
-try{
-const u="https://api."+"https://the-odds-api.com"+ak;
-const r=await fetch(u);if(!r.ok)throw 0;
-const sp=(await r.json()).filter(x=>x.key&&x.key.includes("tennis_wta")&&x.active);
-let ld=[];
-for(const x of sp){
-const or=await fetch("https://api."+"https://the-odds-api.com"+x.key+"/odds/?apiKey="+ak+"&regions=eu,uk,us&markets=h2h");
-if(or.ok)(await or.json()).forEach(g=>{
-const o=g.bookmakers?.[0]?.markets?.[0]?.outcomes;
-if(o?.length>=2)ld.push({id:ld.length+100,t:x.title.toLowerCase(),s:new Date(g.commence_time).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),p1:o[0].name.toLowerCase(),p2:o[1].name.toLowerCase(),k1:o[0].price,k2:o[1].price});
-});
+  const s=document.getElementById("astat");s.textContent="поиск матчей wta...";
+  try{
+    const host=["api","the-odds-api","com"].join(".");
+    const base="https://"+host+"/v4/sports/";
+    const r=await fetch(base+"?apiKey="+ak);if(!r.ok)throw 0;
+    const sp=(await r.json()).filter(x=>x.key&&x.key.includes("tennis_wta")&&x.active);
+    let ld=[];
+    for(const x of sp){
+      const or=await fetch(base+x.key+"/odds/?apiKey="+ak+"&regions=eu,uk,us&markets=h2h");
+      if(or.ok)(await or.json()).forEach(g=>{
+        const o=g.bookmakers?.[0]?.markets?.[0]?.outcomes;
+        if(o?.length>=2)ld.push({id:ld.length+100,t:x.title.toLowerCase(),s:new Date(g.commence_time).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),p1:o[0].name.toLowerCase(),p2:o[1].name.toLowerCase(),k1:o[0].price,k2:o[1].price});
+      });
+    }
+    ms=ld.length?ld:fb.slice();
+    s.textContent=ld.length?"онлайн: загружено матчей ("+ld.length+")":"api подключен (в туре пауза) — показаны матчи 25–26 декабря";
+  }catch(e){ms=fb.slice();s.textContent="показаны ближайшие матчи 25–26 декабря"}
+  rm();
 }
-ms=ld.length?ld:fb.slice();
-s.textContent=ld.length?"онлайн: загружено матчей ("+ld.length+")":"api подключен (в туре пауза) — показаны матчи 25–26 декабря";
-}catch(e){ms=fb.slice();s.textContent="показаны ближайшие матчи 25–26 декабря"}
-rm();
-}
+
 function gcd(a,b){return b?gcd(b,a%b):a}
 function cb(){
 const k1=+document.getElementById("ck1").value,k2=+document.getElementById("ck2").value,o=document.getElementById("cout");
