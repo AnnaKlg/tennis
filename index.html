@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>wta rally court lab</title>
   <style>
     :root {
@@ -73,99 +73,13 @@
       font-weight: 700;
       font-size: 14px;
     }
-    nav button.active {
-      background: var(--wta-green);
-      color: var(--wta-purple-dark);
-      border-color: var(--wta-green);
-    }
+    nav button.active { background: var(--wta-green); color: var(--wta-purple-dark); border-color: var(--wta-green); }
     .container { max-width: 1140px; margin: 26px auto; padding: 0 20px; }
     .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
     .hidden { display: none !important; }
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .api-status { font-size: 13px; color: var(--wta-purple); font-weight: 600; margin-bottom: 14px; background: #f2eaf7; padding: 10px 14px; border-radius: 6px; border-left: 4px solid var(--wta-green); }
-    .api-btn {
-      background: var(--wta-purple);
-      color: var(--wta-green);
-      border: 1px solid var(--wta-green);
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .match-card {
-      background: var(--wta-card);
-      border: 1px solid var(--wta-border);
-      border-left: 5px solid var(--wta-purple);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 12px rgba(46, 0, 70, 0.05);
-    }
-    .tour-tag {
-      display: inline-block;
-      background: #f2eaf7;
-      color: var(--wta-purple);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-    }
-    .players { font-size: 17px; font-weight: 800; }
-    .surface-note { font-size: 12px; color: var(--wta-muted); margin-top: 3px; }
-    .odds-group { display: flex; gap: 10px; }
-    .odd-btn {
-      background: #f6f2fa;
-      color: var(--wta-purple);
-      border: 2px solid #dfd3ea;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 16px;
-      cursor: pointer;
-      min-width: 88px;
-      text-align: center;
-    }
-    .odd-btn.selected { background: var(--wta-green); color: var(--wta-purple-dark); border-color: var(--wta-green); }
-    .odd-btn small { display: block; font-size: 11px; font-weight: 600; }
-    .coupon {
-      background: var(--wta-purple);
-      color: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      height: fit-content;
-      border-top: 4px solid var(--wta-green);
-    }
-    .coupon h3 { margin-top: 0; color: var(--wta-green); border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
-    .selected-box { background: var(--wta-purple-dark); padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; white-space: pre-line; }
-    .coupon input {
-      width: 100%; padding: 11px; border-radius: 8px; border: 2px solid var(--wta-purple-light);
-      background: var(--wta-purple-dark); color: #fff; font-size: 16px; font-weight: bold;
-    }
-    .quick-chips { display: flex; gap: 6px; margin: 8px 0 12px; }
-    .chip-btn { flex: 1; background: var(--wta-purple-light); color: #fff; border: none; padding: 6px; border-radius: 5px; font-weight: 700; cursor: pointer; }
-    .place-btn { width: 100%; background: var(--wta-green); color: var(--wta-purple-dark); border: none; padding: 13px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 15px; margin-top: 10px; }
-    .sim-btn { width: 100%; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-    .history-item { background: var(--wta-purple-dark); padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid #a389b5; white-space: pre-line; }
-    .win { border-left-color: var(--wta-green); }
-    .lose { border-left-color: #ff4d6d; }
-    .academy-card {
-      background: var(--wta-card); border: 1px solid var(--wta-border); border-top: 4px solid var(--wta-purple);
-      border-radius: 12px; padding: 24px; margin-bottom: 20px; line-height: 1.65;
-    }
-    .academy-card h2, .academy-card h3 { color: var(--wta-purple); margin-top: 0; }
-    .formula-box {
-      background: #f5effa; border-left: 4px solid var(--wta-green); padding: 14px 18px;
-      margin: 14px 0; font-family: monospace; font-size: 14px; color: var(--wta-purple-dark); white-space: pre-line;
-    }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px; }
-    .calc-grid input { width: 100%; padding: 10px; margin-top: 6px; background: var(--wta-ivory); border: 2px solid var(--wta-border); border-radius: 8px; font-weight: bold; }
-    .prob-bar-wrap { margin-top: 16px; background: #e9e0f0; height: 28px; border-radius: 14px; overflow: hidden; display: flex; font-size: 12px; font-weight: 800; }
-    .prob-p1 { background: var(--wta-purple); color: #fff; display: flex; align-items: center; justify-content: center; }
-    .prob-p2 { background: var(--wta-green); color: var(--wta-purple-dark); display: flex; align-items: center; justify-content: center; }
+    .api-btn { background: var(--wta-purple); color: var(--wta-green); border: 1px solid var(--wta-green); padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
     .live-board {
       background: linear-gradient(135deg, #1b0029 0%, #2e0046 100%);
       color: #fff;
@@ -176,40 +90,53 @@
       box-shadow: 0 6px 20px rgba(46, 0, 70, 0.22);
     }
     .live-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #ff2a4b; color: #fff; font-size: 11px; font-weight: 900;
-      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.5px;
-    }
+    .live-badge { display: inline-flex; align-items: center; gap: 6px; background: #ff2a4b; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 4px; }
     .live-dot { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: blink 1.2s infinite; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-    .score-row {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-left: 3px solid var(--wta-yellow);
-    }
+    .score-row { background: rgba(0, 0, 0, 0.35); border-radius: 8px; padding: 10px 14px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid var(--wta-yellow); }
     .score-sets { display: flex; gap: 8px; font-family: monospace; font-size: 16px; font-weight: 900; }
     .set-box { background: #1b0029; border: 1px solid rgba(255,255,255,0.2); padding: 4px 9px; border-radius: 5px; color: var(--wta-yellow); }
     .pts-box { background: var(--wta-green); color: #1b0029; padding: 4px 9px; border-radius: 5px; }
-   @media (max-width: 768px) {
-      header { flex-direction: column; text-align: center; gap: 14px; padding: 18px 16px; }
-      .tennis-ball-bg { right: -15px; top: -15px; width: 70px; height: 70px; opacity: 0.5; }
-      nav { padding: 10px 16px; }
+    .match-card { background: var(--wta-card); border: 1px solid var(--wta-border); border-left: 5px solid var(--wta-purple); border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(46, 0, 70, 0.05); }
+    .tour-tag { display: inline-block; background: #f2eaf7; color: var(--wta-purple); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 6px; }
+    .players { font-size: 17px; font-weight: 800; }
+    .surface-note { font-size: 12px; color: var(--wta-muted); margin-top: 3px; }
+    .odds-group { display: flex; gap: 10px; }
+    .odd-btn { background: #f6f2fa; color: var(--wta-purple); border: 2px solid #dfd3ea; padding: 10px 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; min-width: 88px; text-align: center; }
+    .odd-btn.selected { background: var(--wta-green); color: var(--wta-purple-dark); border-color: var(--wta-green); }
+    .odd-btn small { display: block; font-size: 11px; font-weight: 600; }
+    .coupon { background: var(--wta-purple); color: #fff; border-radius: 12px; padding: 20px; height: fit-content; border-top: 4px solid var(--wta-green); }
+    .coupon h3 { margin-top: 0; color: var(--wta-green); border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 10px; }
+    .selected-box { background: var(--wta-purple-dark); padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; white-space: pre-line; }
+    .coupon input { width: 100%; padding: 11px; border-radius: 8px; border: 2px solid var(--wta-purple-light); background: var(--wta-purple-dark); color: #fff; font-size: 16px; font-weight: bold; }
+    .quick-chips { display: flex; gap: 6px; margin: 8px 0 12px; }
+    .chip-btn { flex: 1; background: var(--wta-purple-light); color: #fff; border: none; padding: 6px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+    .place-btn { width: 100%; background: var(--wta-green); color: var(--wta-purple-dark); border: none; padding: 13px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 15px; margin-top: 10px; }
+    .sim-btn { width: 100%; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .history-item { background: var(--wta-purple-dark); padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; border-left: 4px solid #a389b5; white-space: pre-line; }
+    .win { border-left-color: var(--wta-green); }
+    .lose { border-left-color: #ff4d6d; }
+    .academy-card { background: var(--wta-card); border: 1px solid var(--wta-border); border-top: 4px solid var(--wta-purple); border-radius: 12px; padding: 24px; margin-bottom: 20px; line-height: 1.65; }
+    .academy-card h2, .academy-card h3 { color: var(--wta-purple); margin-top: 0; }
+    .formula-box { background: #f5effa; border-left: 4px solid var(--wta-green); padding: 14px 18px; margin: 14px 0; font-family: monospace; font-size: 14px; color: var(--wta-purple-dark); white-space: pre-line; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px; }
+    .calc-grid input { width: 100%; padding: 10px; margin-top: 6px; background: var(--wta-ivory); border: 2px solid var(--wta-border); border-radius: 8px; font-weight: bold; }
+    .prob-bar-wrap { margin-top: 16px; background: #e9e0f0; height: 28px; border-radius: 14px; overflow: hidden; display: flex; font-size: 12px; font-weight: 800; }
+    .prob-p1 { background: var(--wta-purple); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .prob-p2 { background: var(--wta-green); color: var(--wta-purple-dark); display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 768px) {
+      header { flex-direction: column; text-align: center; gap: 12px; padding: 18px 16px; }
+      .tennis-ball-bg { right: -15px; top: -15px; width: 75px; height: 75px; opacity: 0.4; }
+      nav { padding: 10px 14px; }
       nav button { flex: 1; padding: 10px 8px; font-size: 13px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .calc-grid { grid-template-columns: 1fr; }
       .match-card { flex-direction: column; align-items: stretch; gap: 12px; }
       .odds-group { display: grid; grid-template-columns: 1fr 1fr; }
-      .calc-grid { grid-template-columns: 1fr; }
+      .score-row { flex-direction: column; align-items: flex-start; gap: 10px; }
     }
   </style>
 </head>
 <body>
-
 <header>
   <svg class="tennis-ball-bg" viewbox="0 0 120 120">
     <circle cx="60" cy="60" r="54" fill="#e5ff00"></circle>
@@ -225,7 +152,6 @@
   </div>
   <div class="balance-box">банк:<span id="balance">10000</span> монет</div>
 </header>
-
 <nav>
   <button id="tab-line" class="active" onclick="switchtab('line')">линия матчей wta</button>
   <button id="tab-academy" onclick="switchtab('academy')">академия расчетов букмекера</button>
@@ -271,21 +197,18 @@
       <p><b>пример 1 (равные соперницы):</b> шанс каждой на победу равен <b>1/2</b>. делим 1 на 1/2 и получаем честный коэффициент <b>2.00</b>.</p>
       <p><b>пример 2 (фаворит и аутсайдер):</b> аналитики считают, что теннисистка выиграет в <b>3/4</b> матчей. её честный коэффициент — <b>4/3</b> (примерно 1.33). у соперницы шанс <b>1/4</b>, значит её честный коэффициент — <b>4.00</b>.</p>
     </div>
-
     <div class="academy-card">
       <h2>урок 2. скрытая комиссия конторы (маржа)</h2>
       <p>если бы букмекер давал честные коэффициенты 2.00 и 2.00, он бы работал в ноль. поэтому оба коэффициента занижают так, чтобы сумма их обратных дробей стала больше единицы:</p>
       <div class="formula-box">маржа = (1 / кф_п1 + 1 / кф_п2) - 1</div>
       <p>вместо 2.00 и 2.00 в линию ставят <b>1.90</b> и <b>1.90</b>. разница сверх единицы (около <b>1/20</b> или 5%) — это комиссия букмекера, которую он забирает при любом исходе.</p>
     </div>
-
     <div class="academy-card">
       <h2>урок 3. как искать ошибки букмекера (валуйные ставки)</h2>
       <p>опытные аналитики сравнивают свою оценку матча с оценкой конторы. ставка считается выгодной на дистанции, если выполняется неравенство:</p>
       <div class="formula-box">коэффициент букмекера * твоя оценка вероятности (дробью) > 1</div>
       <p>например, на победу мирры андреевой дают <b>2.20</b>, но ты оцениваешь её реальный шанс на победу как <b>1/2</b>. проверяем: <b>2.20 * 1/2 = 1.10</b> (больше 1) — коэффициент завышен, ставка выгодная.</p>
     </div>
-
     <div class="academy-card">
       <h3>интерактивный тренажер аналитика: разбор реального матча</h3>
       <p>введи любые два коэффициента (на п1 и п2), чтобы очистить линию от комиссии и увидеть реальные шансы теннисисток в обыкновенных дробях:</p>
@@ -304,6 +227,7 @@
 
 <script>
   const storage_key = "wta_rally_lab_data_v1";
+  const api_key = "8b5037cf50aaae70f4501bb99f4d3e39";
   let balance = 10000;
   let currentselection = null;
   let bets = new Array();
@@ -326,7 +250,6 @@
         if (Array.isArray(parsed.bets)) bets = parsed.bets;
       }
     } catch (e) {}
-
     try {
       const res = await fetch("/api/bets");
       if (res.ok) {
@@ -337,7 +260,6 @@
         }
       }
     } catch (e) {}
-
     document.getElementById("balance").textContent = balance;
     renderhistory();
     refreshlivescoreboard();
@@ -346,11 +268,7 @@
   function savestorage() {
     const payload = JSON.stringify({ balance: balance, bets: bets });
     try { localStorage.setItem(storage_key, payload); } catch (e) {}
-    fetch("/api/bets", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: payload
-    }).catch(function() {});
+    fetch("/api/bets", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }).catch(function() {});
   }
 
   function resetaccount() {
@@ -383,7 +301,6 @@
 
       const group = document.createElement("div");
       group.className = "odds-group";
-
       const btn1 = document.createElement("button");
       btn1.className = "odd-btn" + (currentselection && currentselection.matchid === m.id && currentselection.side === 1 ? " selected" : "");
       const sm1 = document.createElement("small");
@@ -439,388 +356,3 @@
     if (!amt || amt <= 0 || amt > balance) return alert("проверь сумму ставки.");
     balance -= amt;
     document.getElementById("balance").textContent = balance;
-    const now = new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    bets.unshift({
-      id: Date.now(),
-      date: now,
-      match: currentselection.match,
-      pick: currentselection.pick,
-      odd: currentselection.odd,
-      amount: amt,
-      payout: 0,
-      status: "ожидает"
-    });
-    savestorage();
-    currentselection = null;
-    document.getElementById("selected-bet").textContent = "пари принято и сохранено! выбери следующий матч";
-    document.getElementById("bet-amount").value = "";
-    rendermatches();
-    updatepotential();
-    renderhistory();
-    refreshlivescoreboard();
-  }
-
-  async function simulateresults() {
-    let pendingcount = bets.filter(function(b) { return b.status === "ожидает"; }).length;
-    if (pendingcount === 0) return alert("нет активных ставок для расчета.");
-
-    try {
-      const res = await fetch("/api/scores");
-      const data = await res.json();
-      let matched = 0;
-
-      if (data.ok && data.results && data.results.length > 0) {
-        bets.forEach(function(b) {
-          if (b.status === "ожидает") {
-            const found = data.results.find(function(r) { return r.score.indexOf(b.pick) !== -1; });
-            if (found) {
-              matched++;
-              if (found.winner.indexOf(b.pick) !== -1) {
-                b.status = "выигрыш";
-                b.payout = Math.round(b.amount * b.odd);
-                b.realscore = found.score;
-                balance += b.payout;
-              } else {
-                b.status = "проигрыш";
-                b.payout = 0;
-                b.realscore = found.score;
-              }
-            }
-          }
-        });
-      }
-
-      if (matched > 0) {
-        savestorage();
-        document.getElementById("balance").textContent = balance;
-        renderhistory();
-        refreshlivescoreboard();
-        alert("проверено по реальным результатам api: рассчитано ставок — " + matched);
-      } else {
-        alert("реальный матч ещё не завершился или его нет в официальной базе api. ты можешь отметить итог вручную кнопками внутри купона!");
-      }
-    } catch (e) {
-      alert("не удалось связаться с сервером результатов: " + e.message);
-    }
-  }
-
-  function settlemanual(betid, iswin) {
-    const b = bets.find(function(x) { return x.id === betid; });
-    if (!b || b.status !== "ожидает") return;
-    if (iswin) {
-      b.status = "выигрыш";
-      b.payout = Math.round(b.amount * b.odd);
-      balance += b.payout;
-    } else {
-      b.status = "проигрыш";
-      b.payout = 0;
-    }
-    savestorage();
-    document.getElementById("balance").textContent = balance;
-    renderhistory();
-    refreshlivescoreboard();
-  }
-
-  function renderhistory() {
-    const h = document.getElementById("history-list");
-    h.replaceChildren();
-
-    let total = bets.length, wins = 0, losses = 0, pending = 0, netprofit = 0;
-    bets.forEach(function(b) {
-      if (b.status === "выигрыш") { wins++; netprofit += (b.payout - b.amount); }
-      else if (b.status === "проигрыш") { losses++; netprofit -= b.amount; }
-      else { pending++; }
-    });
-
-    const stats = document.createElement("div");
-    stats.className = "selected-box";
-    stats.style.marginTop = "8px";
-    stats.style.fontSize = "12px";
-    const sign = netprofit > 0 ? "+" : "";
-    stats.textContent = "учёт ставок: всего " + total + " • побед: " + wins + " • поражений: " + losses + " • в игре: " + pending + "\nчистый итог по ставкам: " + sign + netprofit + " монет";
-    h.append(stats);
-
-    if (total > 0) {
-      const resetbtn = document.createElement("button");
-      resetbtn.className = "sim-btn";
-      resetbtn.style.marginBottom = "10px";
-      resetbtn.style.fontSize = "12px";
-      resetbtn.textContent = "очистить историю и сбросить банк";
-      resetbtn.onclick = resetaccount;
-      h.append(resetbtn);
-    }
-
-    bets.forEach(function(b) {
-      const item = document.createElement("div");
-      item.className = "history-item" + (b.status === "выигрыш" ? " win" : (b.status === "проигрыш" ? " lose" : ""));
-      let resultline = "статус: ожидает окончания матча";
-      if (b.status === "выигрыш") resultline = "итог: ВЫИГРЫШ (+" + b.payout + " монет)" + (b.realscore ? " • счёт: " + b.realscore : "");
-      if (b.status === "проигрыш") resultline = "итог: ПРОИГРЫШ (-" + b.amount + " монет)" + (b.realscore ? " • счёт: " + b.realscore : "");
-      item.textContent = (b.date ? "[" + b.date + "] " : "") + b.match + "\nвыбор: " + b.pick + " (кф " + b.odd.toFixed(2) + ") • ставка: " + b.amount + " мон.\n" + resultline;
-
-      if (b.status === "ожидает") {
-        const row = document.createElement("div");
-        row.className = "quick-chips";
-        row.style.marginTop = "8px";
-        const bwin = document.createElement("button");
-        bwin.className = "chip-btn";
-        bwin.style.background = "#00cd5a";
-        bwin.style.color = "#1b0029";
-        bwin.textContent = "выиграла";
-        bwin.onclick = function() { settlemanual(b.id, true); };
-
-        const blose = document.createElement("button");
-        blose.className = "chip-btn";
-        blose.style.background = "#ff4d6d";
-        blose.textContent = "проиграла";
-        blose.onclick = function() { settlemanual(b.id, false); };
-
-        row.append(bwin, blose);
-        item.append(row);
-      }
-      h.append(item);
-    });
-  }
-
-  async function loadrealapi() {
-    const statusbox = document.getElementById("api-status");
-    const api_key = "8b5037cf50aaae70f4501bb99f4d3e39";
-    statusbox.textContent = "поиск актуальных матчей wta...";
-
-    try {
-      const res = await fetch("/api/wta");
-      if (res.ok) {
-        const data = await res.json();
-        if (data.ok && data.games && data.games.length > 0) {
-          matches = data.games.map(function(g, idx) {
-            const dt = new Date(g.time).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-            return { id: idx + 100, tour: g.tour, surface: "начало: " + dt + " • букмекер: " + g.bookie, p1: g.p1, p2: g.p2, k1: g.k1, k2: g.k2 };
-          });
-          statusbox.textContent = "онлайн (пк): загружено реальных матчей wta (" + matches.length + ")";
-          rendermatches();
-          return;
-        }
-      }
-    } catch (e) {}
-
-    try {
-      const host = ["api", "the-odds-api", "com"].join(".");
-      const base = "https://" + host + "/v4/sports/";
-      const sres = await fetch(base + "?apiKey=" + api_key);
-      if (!sres.ok) throw new Error("код " + sres.status);
-      const sports = await sres.json();
-      const wtalist = sports.filter(function(s) { return s.key && s.key.indexOf("tennis_wta") !== -1 && s.active; });
-
-      const loaded = new Array();
-      for (let i = 0; i < wtalist.length; i++) {
-        const sp = wtalist.at(i);
-        const ores = await fetch(base + sp.key + "/odds/?apiKey=" + api_key + "&regions=eu,uk,us&markets=h2h");
-        if (ores.ok) {
-          const games = await ores.json();
-          games.forEach(function(g) {
-            const bm = g.bookmakers && g.bookmakers.at(0);
-            const mkt = bm && bm.markets && bm.markets.at(0);
-            const out = mkt && mkt.outcomes;
-            if (out && out.length >= 2) {
-              const dt = new Date(g.commence_time).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-              loaded.push({
-                id: loaded.length + 100,
-                tour: sp.title.toLowerCase(),
-                surface: "начало: " + dt + " • букмекер: " + bm.title.toLowerCase(),
-                p1: out.at(0).name.toLowerCase(),
-                p2: out.at(1).name.toLowerCase(),
-                k1: out.at(0).price,
-                k2: out.at(1).price
-              });
-            }
-          });
-        }
-      }
-
-      if (loaded.length > 0) {
-        matches = loaded;
-        statusbox.textContent = "онлайн: загружено реальных матчей wta (" + loaded.length + ")";
-      } else {
-        matches = fallbackmatches.slice();
-        statusbox.textContent = "api подключен! сейчас в туре пауза (активных линий 0) — показаны матчи 25–26 декабря";
-      }
-      rendermatches();
-    } catch (err) {
-      matches = fallbackmatches.slice();
-      rendermatches();
-      statusbox.textContent = "режим офлайн — показаны ближайшие матчи 25–26 декабря";
-    }
-  }
-
-
-  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-
-  function calculatebookie() {
-    const k1 = parseFloat(document.getElementById("calc-k1").value);
-    const k2 = parseFloat(document.getElementById("calc-k2").value);
-    const out = document.getElementById("calc-output");
-    if (!k1 || !k2 || k1 <= 1 || k2 <= 1) { out.textContent = "введи коэффициенты больше 1.00"; return; }
-    const implied1 = 1 / k1, implied2 = 1 / k2, total = implied1 + implied2;
-    const margin = (total - 1) * 100;
-    const truep1 = implied1 / total, truep2 = implied2 / total;
-    const n1 = Math.round(truep1 * 100), d1 = gcd(n1, 100), frac1 = (n1 / d1) + "/" + (100 / d1);
-    const n2 = Math.round(truep2 * 100), d2 = gcd(n2, 100), frac2 = (n2 / d2) + "/" + (100 / d2);
-    const pct1 = Math.round(truep1 * 100), pct2 = 100 - pct1;
-    document.getElementById("bar-p1").style.width = pct1 + "%";
-    document.getElementById("bar-p1").textContent = "п1 (" + frac1 + ")";
-    document.getElementById("bar-p2").style.width = pct2 + "%";
-    document.getElementById("bar-p2").textContent = "п2 (" + frac2 + ")";
-    out.textContent = "• скрытая комиссия (маржа) букмекера: " + margin.toFixed(2) + "%\n• чистый шанс победы п1 (без маржи): " + frac1 + " (честный кф: " + (1 / truep1).toFixed(2) + ")\n• чистый шанс победы п2 (без маржи): " + frac2 + " (честный кф: " + (1 / truep2).toFixed(2) + ")";
-  }
-
-  function switchtab(tab) {
-    document.getElementById("view-line").classList.toggle("hidden", tab !== "line");
-    document.getElementById("view-academy").classList.toggle("hidden", tab !== "academy");
-    document.getElementById("tab-line").classList.toggle("active", tab === "line");
-    document.getElementById("tab-academy").classList.toggle("active", tab === "academy");
-  }
-
-   let demopoints = 0;
-  const pointseq = new Array("0", "15", "30", "40", "AD");
-
-  function findactivebetformatch(p1, p2) {
-    return bets.find(function(b) {
-      if (b.status !== "ожидает") return false;
-      const m = b.match.toLowerCase();
-      return (m.indexOf(p1) !== -1 || m.indexOf(p2) !== -1);
-    });
-  }
-
-  async function refreshlivescoreboard() {
-    const board = document.getElementById("live-scoreboard");
-    if (!board) return;
-    board.replaceChildren();
-
-    const top = document.createElement("div");
-    top.className = "live-top";
-
-    const left = document.createElement("div");
-    const badge = document.createElement("span");
-    badge.className = "live-badge";
-    const dot = document.createElement("span");
-    dot.className = "live-dot";
-    badge.append(dot, document.createTextNode("live корт"));
-
-    const title = document.createElement("span");
-    title.style.marginLeft = "10px";
-    title.style.fontWeight = "800";
-    title.style.fontSize = "14px";
-    title.textContent = "табло текущих матчей wta";
-    left.append(badge, title);
-
-    const btn = document.createElement("button");
-    btn.className = "chip-btn";
-    btn.style.flex = "none";
-    btn.style.padding = "5px 10px";
-    btn.textContent = "обновить счёт";
-    btn.onclick = function() { demopoints = (demopoints + 1) % 5; refreshlivescoreboard(); };
-
-    top.append(left, btn);
-    board.append(top);
-
-    let livegames = new Array();
-    try {
-      const res = await fetch("/api/scores");
-      const data = await res.json();
-      if (data.ok && Array.isArray(data.live)) livegames = data.live;
-    } catch (e) {}
-
-    if (livegames.length > 0) {
-      livegames.forEach(function(g) {
-        const activebet = findactivebetformatch(g.p1, g.p2);
-        const row = document.createElement("div");
-        row.className = "score-row";
-        if (activebet) {
-          row.style.border = "2px solid #00cd5a";
-          row.style.background = "rgba(0, 205, 90, 0.16)";
-        }
-
-        const names = document.createElement("div");
-        const tag = activebet ? " • твоя ставка: " + activebet.pick + " (" + activebet.amount + " мон.)" : "";
-        const sub = document.createElement("small");
-        sub.style.color = "#00cd5a";
-        sub.style.fontWeight = "bold";
-        sub.textContent = g.tour + tag;
-
-        const playersline = document.createElement("div");
-        playersline.style.fontWeight = "bold";
-        playersline.textContent = g.p1 + " — " + g.p2;
-        names.append(sub, playersline);
-
-        const sc = document.createElement("div");
-        sc.className = "score-sets";
-        const b1 = document.createElement("span");
-        b1.className = "set-box";
-        b1.textContent = g.s1 + " : " + g.s2;
-        sc.append(b1);
-
-        row.append(names, sc);
-        board.append(row);
-      });
-    } else {
-      const activebet = findactivebetformatch("мирра андреева", "ига свёртек");
-      const row = document.createElement("div");
-      row.className = "score-row";
-      if (activebet) {
-        row.style.border = "2px solid #00cd5a";
-        row.style.background = "rgba(0, 205, 90, 0.16)";
-      }
-
-      const names = document.createElement("div");
-      const tag = activebet ? " • твоя ставка: " + activebet.pick + " (" + activebet.amount + " мон.)" : "";
-      const sub = document.createElement("small");
-      sub.style.color = "#e5ff00";
-      sub.style.fontWeight = "bold";
-      sub.textContent = "демо-эфир • naver arena (инчхон)" + tag;
-
-      const playersline = document.createElement("div");
-      playersline.style.fontWeight = "bold";
-      playersline.textContent = "мирра андреева ● — ига свёртек";
-      names.append(sub, playersline);
-
-      const sc = document.createElement("div");
-      sc.className = "score-sets";
-
-      const set1 = document.createElement("span");
-      set1.className = "set-box";
-      set1.textContent = "6:4";
-
-      const set2 = document.createElement("span");
-      set2.className = "set-box";
-      set2.textContent = "3:2";
-
-      const pts = document.createElement("span");
-      pts.className = "pts-box";
-      pts.textContent = pointseq.at(demopoints) + " : 15";
-
-      sc.append(set1, set2, pts);
-      row.append(names, sc);
-      board.append(row);
-    }
-  }
-
-  loadstorage();
-  rendermatches();
-  calculatebookie();
-  loadrealapi();
-  setInterval(refreshlivescoreboard, 60000);
-@media (max-width: 768px) {
-  header { flex-direction: column; text-align: center; gap: 12px; padding: 18px 16px; }
-  .tennis-ball-bg { right: -15px; top: -15px; width: 75px; height: 75px; opacity: 0.4; }
-  nav { padding: 10px 14px; }
-  nav button { flex: 1; padding: 10px 8px; font-size: 13px; }
-  .grid, .calc-grid { grid-template-columns: 1fr; }
-  .match-card { flex-direction: column; align-items: stretch; gap: 12px; }
-  .odds-group { display: grid; grid-template-columns: 1fr 1fr; }
-  .score-row { flex-direction: column; align-items: flex-start; gap: 10px; }
-}
-
-</script>
-</body>
-</html>
-
