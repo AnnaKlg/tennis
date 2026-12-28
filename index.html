@@ -88,6 +88,7 @@ nav button{flex:1;padding:10px 6px;font-size:13px}
 <nav>
 <button id="t-line" class="active" onclick="sw('line')">линия и купон</button>
 <button id="t-acad" onclick="sw('acad')">академия и экзамен</button>
+<button id="t-dict" onclick="sw('dict')">словарь тенниса</button>
 </nav>
 <div class="wrap">
 <div id="v-line" class="grid">
@@ -140,6 +141,21 @@ nav button{flex:1;padding:10px 6px;font-size:13px}
 <div class="acard"><h3>тренажер аналитика: разбор матча</h3><div class="cgrid"><div><label><b>кф на п1:</b></label><input type="number" id="ck1" value="1.65" step="0.05" oninput="cb()"></div><div><label><b>кф на п2:</b></label><input type="number" id="ck2" value="2.25" step="0.05" oninput="cb()"></div></div><div class="pbar"><div id="bp1" class="pp1" style="width:58%">п1</div><div id="bp2" class="pp2" style="width:42%">п2</div></div><div class="fbox" id="cout"></div></div>
 <div class="acard"><h3>экзамен букмекера (проверь себя)</h3><div id="quizbox"></div></div>
 </div>
+</div>
+<div id="v-dict" class="hidden">
+  <div class="acard">
+    <h2>теннисный словарь и сленг</h2>
+    <p>быстрый справочник терминов, которые встречаются в трансляциях wta и в линиях букмекеров.</p>
+    <input type="text" id="dsearch" placeholder="поиск слова (например: эйс, брейк, тай-брейк)..." oninput="renderdict()" style="width:100%;padding:11px;border-radius:8px;border:2px solid var(--bd);font-size:15px;margin-bottom:10px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="abtn on" id="df-all" onclick="setdcat('all')">все термины</button>
+      <button class="abtn" id="df-serve" onclick="setdcat('serve')">подача</button>
+      <button class="abtn" id="df-score" onclick="setdcat('score')">счёт и сеты</button>
+      <button class="abtn" id="df-shots" onclick="setdcat('shots')">удары и игра</button>
+      <button class="abtn" id="df-bet" onclick="setdcat('bet')">для ставок</button>
+    </div>
+    <div id="dictlist"></div>
+  </div>
 </div>
 <script>
 const sk="wta_pro_v4",ak="8b5037cf50aaae70f4501bb99f4d3e39";
@@ -402,12 +418,78 @@ d.append(b);
 q.append(d);
 });
 }
-function sw(t){
-document.getElementById("v-line").classList.toggle("hidden",t!=="line");
-document.getElementById("v-acad").classList.toggle("hidden",t!=="acad");
-document.getElementById("t-line").classList.toggle("active",t==="line");
-document.getElementById("t-acad").classList.toggle("active",t==="acad");
+let dcat="all";
+const terms=new Array(
+  {w:"ace (эйс)",c:"serve",d:"подача навылет: мяч попал в квадрат подачи, а соперница даже не коснулась его ракеткой. главное оружие соболенко."},
+  {w:"double fault (двойная ошибка)",c:"serve",d:"потеря очка на своей подаче, когда обе попытки (первая и вторая подача) попали в сетку или аут."},
+  {w:"break (брейк)",c:"score",d:"выигрыш гейма на подаче соперницы. в женском теннисе брейки случаются чаще, чем в мужском, и часто решают исход сета."},
+  {w:"break point (брейк-пойнт)",c:"score",d:"ситуация, когда принимающей теннисистке остался всего один розыгрыш до выигрыша чужой подачи (счёт 30:40, 15:40, 0:40 или «меньше»)."},
+  {w:"tie-break (тай-брейк)",c:"score",d:"решающий укороченный гейм при счёте 6:6 в сете. играется до 7 очков (но обязательно с разницей в 2 очка, например 7:5 или 10:8)."},
+  {w:"deuce (ровно)",c:"score",d:"счёт 40:40 в гейме. чтобы забрать гейм после «ровно», нужно выиграть два розыгрыша подряд."},
+  {w:"advantage (больше / меньше)",c:"score",d:"очко, выигранное сразу после счёта «ровно». «больше» (ad in) — впереди подающая, «меньше» (ad out) — впереди принимающая."},
+  {w:"set point / match point (сетбол / матчбол)",c:"score",d:"розыгрыш, победа в котором приносит теннисистке победу во всём сете или во всём матче."},
+  {w:"bagel (баранка)",c:"score",d:"разгромная победа в сете со счётом 6:0."},
+  {w:"forehand (форхенд)",c:"shots",d:"удар справа (у правшей) открытой стороной ракетки. обычно самый мощный атакующий удар у игрока."},
+  {w:"backhand (бэкхенд)",c:"shots",d:"удар слева (у правшей) закрытой стороной ракетки, выполняется одной или двумя руками."},
+  {w:"drop shot (укороченный удар)",c:"shots",d:"мягкий удар с обратным вращением, после которого мяч падает сразу за сеткой и почти не отскакивает. коронный приём мирры андреевой."},
+  {w:"lob (свеча)",c:"shots",d:"высокий удар по дуге, чтобы перебросить соперницу, которая вышла близко к сетке."},
+  {w:"volley (удар с лёта)",c:"shots",d:"удар по мячу у сетки до того, как он коснулся корта."},
+  {w:"rally (ралли / розыгрыш)",c:"shots",d:"обмен ударами между теннисистками от момента подачи до выигрыша очка одной из них."},
+  {w:"unforced error (невынужденная ошибка)",c:"shots",d:"ошибка в простой ситуации (мяч в сетку или аут), когда соперница не оказывала сильного давления."},
+  {w:"winner (виннер)",c:"shots",d:"активно выигранное очко мощным или точным ударом, до которого соперница не смогла дотянуться."},
+  {w:"h2h (head-to-head)",c:"bet",d:"статистика личных встреч двух конкретных теннисисток за всю историю их матчей друг против друга."},
+  {w:"total games (тотал геймов)",c:"bet",d:"ставка на общее количество сыгранных геймов в матче (например, тотал больше 21.5 означает, что матч будет упорным и затяжным)."},
+  {w:"handicap (фора)",c:"bet",d:"искусственное преимущество или отставание по геймам или сетам, которое букмекер даёт одной из теннисисток (например, фора -3.5 на фаворита)."},
+  {w:"walkover (отказ / неявка)",c:"bet",d:"ситуация, когда одна из теннисисток снимается до начала матча из-за травмы — у букмекеров такая ставка обычно рассчитывается возвратом (кф 1.00)."},
+  {w:"hard / clay / grass (покрытия)",c:"bet",d:"типы кортов: хард (быстрый бетон/акрил, как в австралии и сша), грунт (медленный песок, как в париже) и трава (самый быстрый отскок, как на уимблдоне)."}
+);
+
+function setdcat(c){
+  dcat=c;
+  const cats=new Array("all","serve","score","shots","bet");
+  cats.forEach(k=>{
+    const b=document.getElementById("df-"+k);
+    if(b)b.classList.toggle("on",k===c);
+  });
+  renderdict();
 }
+
+function renderdict(){
+  const box=document.getElementById("dictlist");if(!box)return;
+  const q=(document.getElementById("dsearch")?.value||"").toLowerCase().trim();
+  box.replaceChildren();
+  const filtered=terms.filter(t=>{
+    const okcat=(dcat==="all"||t.c===dcat);
+    const oktxt=(!q||t.w.toLowerCase().includes(q)||t.d.toLowerCase().includes(q));
+    return okcat&&oktxt;
+  });
+  if(!filtered.length){
+    box.innerHTML="<div class='fbox'>по твоему запросу ничего не найдено</div>";return;
+  }
+  filtered.forEach(t=>{
+    const item=document.createElement("div");
+    item.style.cssText="background:#f6f2fa;border-left:4px solid var(--g);padding:12px 14px;border-radius:8px;margin-bottom:10px";
+    const title=document.createElement("div");
+    title.style.cssText="font-weight:800;color:var(--p);font-size:15px;margin-bottom:4px";
+    title.textContent=t.w;
+    const desc=document.createElement("div");
+    desc.style.cssText="font-size:13px;color:var(--tx);line-height:1.5";
+    desc.textContent=t.d;
+    item.append(title,desc);
+    box.append(item);
+  });
+}
+
+function sw(t){
+  document.getElementById("v-line").classList.toggle("hidden",t!=="line");
+  document.getElementById("v-acad").classList.toggle("hidden",t!=="acad");
+  document.getElementById("v-dict").classList.toggle("hidden",t!=="dict");
+  document.getElementById("t-line").classList.toggle("active",t==="line");
+  document.getElementById("t-acad").classList.toggle("active",t==="acad");
+  document.getElementById("t-dict").classList.toggle("active",t==="dict");
+  if(t==="dict")renderdict();
+}
+
 
 load();cb();syncall();
 setInterval(syncall,60000);
