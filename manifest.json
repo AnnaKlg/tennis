@@ -1,0 +1,15 @@
+{
+  "name": "wta rally court lab",
+  "short_name": "wta lab",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1b0029",
+  "theme_color": "#2e0046",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 120 120'><rect width='120' height='120' rx='24' fill='%232e0046'/><circle cx='60' cy='60' r='42' fill='%23e5ff00'/><path d='M28 28 C52 48,52 72,28 92' fill='none' stroke='%23ffffff' stroke-width='5'/><path d='M92 28 C68 48,68 72,92 92' fill='none' stroke='%23ffffff' stroke-width='5'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
