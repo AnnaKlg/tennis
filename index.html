@@ -3,62 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>wta rally court lab</title>
+<meta name="theme-color" content="#2e0046">
+<link rel="manifest" href="manifest.json">
+<title>wta rally court lab pro</title>
 <style>
 :root{--p:#2e0046;--pd:#1b0029;--pl:#4a0a6e;--g:#00cd5a;--y:#e5ff00;--iv:#fafaf5;--bd:#e2d9eb;--tx:#1c0529;--mt:#6b5878}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
 body{margin:0;background:var(--iv);color:var(--tx)}
-header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--g);position:relative;overflow:hidden}
+header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--g);position:relative;overflow:hidden}
 .ball{position:absolute;right:240px;top:5px;width:90px;height:90px;pointer-events:none;transform:rotate(-18deg)}
 .brand{display:flex;align-items:center;gap:12px;z-index:2}
 .badge{background:var(--g);color:var(--pd);font-weight:900;font-style:italic;padding:6px 12px;border-radius:4px;font-size:18px}
-.title{font-size:22px;font-weight:800}
+.title{font-size:21px;font-weight:800}
 .sub{font-size:12px;color:var(--g);font-weight:600}
-.bal{background:rgba(27,0,41,.9);border:2px solid var(--g);padding:8px 16px;border-radius:8px;font-weight:700;z-index:2}
+.bal{background:rgba(27,0,41,.9);border:2px solid var(--g);padding:8px 14px;border-radius:8px;font-weight:700;z-index:2}
 .bal span{color:var(--g);font-size:19px;margin-left:5px}
-nav{display:flex;gap:10px;background:var(--pd);padding:10px 20px}
-nav button{background:transparent;color:#d8c8e3;border:1px solid rgba(255,255,255,.25);padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px}
+nav{display:flex;gap:8px;background:var(--pd);padding:10px 16px}
+nav button{background:transparent;color:#d8c8e3;border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:700;font-size:13px}
 nav button.active{background:var(--g);color:var(--pd);border-color:var(--g)}
-.wrap{max-width:1100px;margin:20px auto;padding:0 16px}
+.wrap{max-width:1120px;margin:18px auto;padding:0 14px}
 .grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 .hidden{display:none!important}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
 .stat{font-size:13px;color:var(--p);font-weight:600;margin-bottom:12px;background:#f2eaf7;padding:10px 12px;border-radius:6px;border-left:4px solid var(--g)}
-.abtn{background:var(--p);color:var(--g);border:1px solid var(--g);padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer}
-.live{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px;border:2px solid var(--g)}
-.ltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.abtn{background:var(--p);color:var(--g);border:1px solid var(--g);padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px}
+.abtn.on{background:var(--g);color:var(--pd)}
+.live{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:14px;border:2px solid var(--g)}
+.ltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .lbadge{background:#ff2a4b;color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:4px}
 .srow{background:rgba(0,0,0,.35);border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;border-left:3px solid var(--y)}
 .sets{display:flex;gap:6px;font-family:monospace;font-size:15px;font-weight:900}
 .sbox{background:var(--pd);border:1px solid rgba(255,255,255,.2);padding:4px 8px;border-radius:5px;color:var(--y)}
-.pbox{background:var(--g);color:var(--pd);padding:4px 8px;border-radius:5px}
-.card{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--p);border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border:1px solid var(--bd);border-left:5px solid var(--p);border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .tag{display:inline-block;background:#f2eaf7;color:var(--p);font-size:11px;font-weight:800;padding:3px 7px;border-radius:4px;margin-bottom:5px}
 .pl{font-size:16px;font-weight:800}
 .sf{font-size:12px;color:var(--mt);margin-top:3px}
 .ogrp{display:flex;gap:8px}
-.obtn{background:#f6f2fa;color:var(--p);border:2px solid #dfd3ea;padding:8px 14px;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer;min-width:80px;text-align:center}
+.obtn{background:#f6f2fa;color:var(--p);border:2px solid #dfd3ea;padding:8px 12px;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer;min-width:92px;text-align:center}
 .obtn.sel{background:var(--g);color:var(--pd);border-color:var(--g)}
 .obtn small{display:block;font-size:11px;font-weight:600}
-.cpn{background:var(--p);color:#fff;border-radius:12px;padding:18px;height:fit-content;border-top:4px solid var(--g)}
-.cpn h3{margin-top:0;color:var(--g);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px}
+.trend{font-size:10px;display:block;margin-top:2px;font-weight:700}
+.cpn{background:var(--p);color:#fff;border-radius:12px;padding:16px;height:fit-content;border-top:4px solid var(--g)}
+.cpn h3{margin-top:0;color:var(--g);border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center}
 .sbox2{background:var(--pd);padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px;white-space:pre-line}
-.cpn input{width:100%;padding:10px;border-radius:8px;border:2px solid var(--pl);background:var(--pd);color:#fff;font-size:16px;font-weight:700}
+.cpn input,.cpn select{width:100%;padding:10px;border-radius:8px;border:2px solid var(--pl);background:var(--pd);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
 .chips{display:flex;gap:6px;margin:8px 0 10px}
-.cbtn{flex:1;background:var(--pl);color:#fff;border:none;padding:7px;border-radius:5px;font-weight:700;cursor:pointer}
+.cbtn{flex:1;background:var(--pl);color:#fff;border:none;padding:7px;border-radius:5px;font-weight:700;cursor:pointer;font-size:12px}
 .pbtn{width:100%;background:var(--g);color:var(--pd);border:none;padding:12px;border-radius:8px;font-weight:900;cursor:pointer;font-size:15px;margin-top:8px}
-.rbtn{width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:9px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px}
+.rbtn{width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:9px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px;font-size:12px}
 .hitem{background:var(--pd);padding:10px;border-radius:8px;margin-top:8px;font-size:13px;border-left:4px solid #a389b5;white-space:pre-line}
 .win{border-left-color:var(--g)}
 .lose{border-left-color:#ff4d6d}
-.acard{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--p);border-radius:12px;padding:20px;margin-bottom:16px;line-height:1.6}
+.acard{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--p);border-radius:12px;padding:18px;margin-bottom:14px;line-height:1.6}
 .acard h2,.acard h3{color:var(--p);margin-top:0}
-.fbox{background:#f5effa;border-left:4px solid var(--g);padding:12px 14px;margin:12px 0;font-family:monospace;font-size:13px;color:var(--pd);white-space:pre-line}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.fbox{background:#f5effa;border-left:4px solid var(--g);padding:12px 14px;margin:10px 0;font-family:monospace;font-size:13px;color:var(--pd);white-space:pre-line}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .cgrid input{width:100%;padding:9px;margin-top:5px;background:var(--iv);border:2px solid var(--bd);border-radius:8px;font-weight:700}
-.pbar{margin-top:14px;background:#e9e0f0;height:26px;border-radius:13px;overflow:hidden;display:flex;font-size:12px;font-weight:800}
+.pbar{margin-top:12px;background:#e9e0f0;height:26px;border-radius:13px;overflow:hidden;display:flex;font-size:12px;font-weight:800}
 .pp1{background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center}
 .pp2{background:var(--g);color:var(--pd);display:flex;align-items:center;justify-content:center}
+.valbox{background:rgba(0,205,90,.12);border:1px solid var(--g);padding:10px;border-radius:8px;margin-bottom:10px;font-size:12px}
+.qopt{display:block;width:100%;text-align:left;background:#f6f2fa;border:2px solid #dfd3ea;padding:10px;border-radius:8px;margin-top:8px;font-weight:700;cursor:pointer}
+.qopt.ok{background:#d4f7e2;border-color:var(--g)}
+.qopt.no{background:#ffd6de;border-color:#ff4d6d}
 @media(max-width:768px){
 header{flex-direction:column;text-align:center;gap:10px;padding:16px}
 .ball{right:-10px;top:-10px;width:70px;height:70px;opacity:.4}
@@ -74,77 +81,121 @@ nav button{flex:1;padding:10px 6px;font-size:13px}
 <body>
 <header>
 <svg class="ball" viewbox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e5ff00"></circle><path d="M22 22 C52 46,52 74,22 98" fill="none" stroke="#fff" stroke-width="5"></path><path d="M98 22 C68 46,68 74,98 98" fill="none" stroke="#fff" stroke-width="5"></path></svg>
-<div class="brand"><div class="badge">wta</div><div><div class="title">rally court lab</div><div class="sub">симулятор линий wta и школа расчетов</div></div></div>
+<div class="brand"><div class="badge">wta</div><div><div class="title">rally court lab pro</div><div class="sub">соболенко & андреева • живые линии и аналитика</div></div></div>
 <div class="bal">банк:<span id="bal">10000</span> монет</div>
 </header>
 <nav>
-<button id="t-line" class="active" onclick="sw('line')">линия матчей wta</button>
-<button id="t-acad" onclick="sw('acad')">академия расчетов букмекера</button>
+<button id="t-line" class="active" onclick="sw('line')">линия и купон</button>
+<button id="t-acad" onclick="sw('acad')">академия и экзамен</button>
 </nav>
 <div class="wrap">
 <div id="v-line" class="grid">
 <div>
-<div class="hdr"><h3 style="margin:0;color:var(--p)">реальная линия wta</h3><button class="abtn" onclick="loadapi()">обновить (api)</button></div>
-<div id="astat" class="stat">загрузка линии...</div>
+<div class="hdr">
+<h3 style="margin:0;color:var(--p)">матчи соболенко и андреевой</h3>
+<div style="display:flex;gap:6px">
+<button id="watchbtn" class="abtn" onclick="togglewatch()">следить: выкл</button>
+<button class="abtn" onclick="syncall()">обновить</button>
+</div>
+</div>
+<div id="astat" class="stat">синхронизация с букмекерами...</div>
 <div id="lboard" class="live"></div>
 <div id="mlist"></div>
 </div>
 <div class="cpn">
-<h3>купон прогноза</h3>
-<div id="sbet" class="sbox2">нажми на коэффициент рядом с теннисисткой</div>
+<h3>купон <span id="ctype" style="font-size:12px;color:#e5ff00">ординар</span></h3>
+<div id="sbet" class="sbox2">выбери один или несколько матчей (экспресс)</div>
+<div id="valpanel" class="valbox hidden">
+<div style="font-weight:700;color:#e5ff00;margin-bottom:4px">оценка перевеса (value & келли):</div>
+<label style="font-size:11px">твоя оценка шанса победы:</label>
+<select id="myprob" onchange="up()">
+<option value="0">не оценивать</option>
+<option value="0.5">1/2 (50%)</option>
+<option value="0.6">3/5 (60%)</option>
+<option value="0.667">2/3 (67%)</option>
+<option value="0.75">3/4 (75%)</option>
+<option value="0.8">4/5 (80%)</option>
+<option value="0.4">2/5 (40%)</option>
+</select>
+<div id="valout" style="margin-top:6px;line-height:1.4"></div>
+</div>
 <input type="number" id="bamt" placeholder="сумма ставки" min="10">
 <div class="chips">
 <button class="cbtn" onclick="add(100)">+100</button>
 <button class="cbtn" onclick="add(500)">+500</button>
-<button class="cbtn" onclick="add(1000)">+1000</button>
+<button class="cbtn" id="kellybtn" onclick="setkelly()">келли</button>
 <button class="cbtn" onclick="allin()">ва-банк</button>
 </div>
-<div style="font-size:14px;display:flex;justify-content:space-between"><span>возможный выигрыш:</span><b id="pwin" style="color:var(--g)">0 монет</b></div>
+<div style="font-size:14px;display:flex;justify-content:space-between"><span>общий кф / выигрыш:</span><b id="pwin" style="color:var(--g)">0 монет</b></div>
 <button class="pbtn" onclick="bet()">заключить пари</button>
-<button class="rbtn" onclick="calcres()">проверить результаты (api)</button>
-<h4 style="margin:18px 0 6px;color:var(--g)">мои купоны и история</h4>
+<h4 style="margin:18px 0 6px;color:var(--g)">статистика и история</h4>
+<div id="pstats" class="sbox2" style="font-size:12px"></div>
 <div id="hlist"></div>
 </div>
 </div>
 <div id="v-acad" class="hidden">
-<div class="acard"><h2>урок 1. как букмекер считает коэффициенты</h2><p>букмекер оценивает вероятность победы теннисистки обыкновенной дробью и переводит её в коэффициент:</p><div class="fbox">честный коэффициент = 1 / вероятность (обыкновенной дробью)</div><p>при равных шансах <b>1/2</b> честный коэффициент равен <b>2.00</b>. при вероятности <b>3/4</b> — коэффициент <b>4/3</b> (1.33).</p></div>
-<div class="acard"><h2>урок 2. скрытая комиссия (маржа)</h2><p>чтобы оставаться в плюсе, контора занижает оба коэффициента так, чтобы сумма их обратных дробей превышала 1:</p><div class="fbox">маржа = (1 / кф_п1 + 1 / кф_п2) - 1</div></div>
+<div class="acard"><h2>урок 1. как букмекер считает коэффициенты</h2><p>букмекер оценивает вероятность победы обыкновенной дробью и переводит её в коэффициент:</p><div class="fbox">честный коэффициент = 1 / вероятность (обыкновенной дробью)</div><p>при шансах <b>1/2</b> честный кф равен <b>2.00</b>. при вероятности <b>3/4</b> — коэффициент <b>4/3</b> (1.33).</p></div>
+<div class="acard"><h2>урок 2. скрытая комиссия (маржа) и критерий келли</h2><p>маржа занижает оба коэффициента ниже честных. чтобы найти выгодную ставку (value), умножь коэффициент конторы на свою оценку вероятности: если итог больше 1 — ставка в плюс.</p><div class="fbox">маржа = (1 / кф_п1 + 1 / кф_п2) - 1</div></div>
 <div class="acard"><h3>тренажер аналитика: разбор матча</h3><div class="cgrid"><div><label><b>кф на п1:</b></label><input type="number" id="ck1" value="1.65" step="0.05" oninput="cb()"></div><div><label><b>кф на п2:</b></label><input type="number" id="ck2" value="2.25" step="0.05" oninput="cb()"></div></div><div class="pbar"><div id="bp1" class="pp1" style="width:58%">п1</div><div id="bp2" class="pp2" style="width:42%">п2</div></div><div class="fbox" id="cout"></div></div>
+<div class="acard"><h3>экзамен букмекера (проверь себя)</h3><div id="quizbox"></div></div>
 </div>
 </div>
 <script>
-const sk="wta_lab_v2",ak="8b5037cf50aaae70f4501bb99f4d3e39";
-let bal=10000,cur=null,bets=[],dp=0;
-const pts=["0","15","30","40","AD"];
-const fb=[
-{id:1,t:"the six • инчхон (25 дек)",s:"хард • 1/4 финала",p1:"ига свёртек",p2:"жасмин паолини",k1:1.28,k2:3.75},
-{id:2,t:"the six • инчхон (25 дек)",s:"хард • 1/4 финала",p1:"арина соболенко",p2:"наоми осака",k1:1.52,k2:2.55},
-{id:3,t:"the six • инчхон (26 дек)",s:"хард • 1/2 финала",p1:"мирра андреева",p2:"свёртек / паолини",k1:2.05,k2:1.78},
-{id:4,t:"the six • инчхон (26 дек)",s:"хард • 1/2 финала",p1:"елена рыбакина",p2:"соболенко / осака",k1:1.85,k2:1.95}
-];
-let ms=fb.slice();
+const sk="wta_pro_v4",ak="8b5037cf50aaae70f4501bb99f4d3e39";
+const host=["api","the-odds-api","com"].join(".");
+const base="https://"+host+"/v4/sports/";
+let bal=10000,picks=new Array(),bets=new Array(),ms=new Array(),livegames=new Array(),initodds={},watch=false,kellyamt=0;
 
+function istarget(n){
+const s=(n||"").toLowerCase();
+return s.includes("sabalenka")||s.includes("andreeva")||s.includes("соболенко")||s.includes("андреева");
+}
 function load(){
-try{const r=JSON.parse(localStorage.getItem(sk));if(r){bal=r.bal??10000;bets=r.bets??[]}}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(sk));if(r){bal=r.bal??10000;bets=r.bets??new Array();initodds=r.initodds??{}}}catch(e){}
 document.getElementById("bal").textContent=bal;
-rh();rl();
+rh();renderquiz();
 }
 function save(){
-try{localStorage.setItem(sk,JSON.stringify({bal,bets}))}catch(e){}
-fetch("/api/bets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({balance:bal,bets})}).catch(()=>{});
+try{localStorage.setItem(sk,JSON.stringify({bal,bets,initodds}))}catch(e){}
+}
+function beep(){
+try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(880,c.currentTime);o.connect(c.destination);o.start();o.stop(c.currentTime+0.25)}catch(e){}
+}
+function togglewatch(){
+watch=!watch;
+const b=document.getElementById("watchbtn");
+b.textContent=watch?"следить: вкл":"следить: выкл";
+b.classList.toggle("on",watch);
+if(watch&&"Notification"in window)Notification.requestPermission();
 }
 function rm(){
 const l=document.getElementById("mlist");l.replaceChildren();
-ms.forEach(m=>{
+const now=Date.now(),act=ms.filter(m=>m.ts>now);
+if(!act.length){
+const e=document.createElement("div");e.className="card";
+e.innerHTML="<div><div class='pl'>нет открытых матчей соболенко и андреевой</div><div class='sf'>как только пройдёт жеребьёвка (1–2 января для брисбена) и появятся коэффициенты, матчи загружаются сюда автоматически.</div></div>";
+l.append(e);return;
+}
+act.forEach(m=>{
 const c=document.createElement("div");c.className="card";
 const i=document.createElement("div");
 i.innerHTML="<div class='tag'>"+m.t+"</div><div class='pl'>"+m.p1+" — "+m.p2+"</div><div class='sf'>"+m.s+"</div>";
 const g=document.createElement("div");g.className="ogrp";
-[1,2].forEach(side=>{
+const sides=new Array(1,2);
+sides.forEach(side=>{
+const k=side===1?m.k1:m.k2,ik=initodds[m.eid+"_"+side];
+let tr="";
+if(ik&&ik!==k)tr="<span class='trend' style='color:"+(k<ik?"#00a848":"#e62e45")+"'>было "+ik.toFixed(2)+(k<ik?" ▼":" ▲")+"</span>";
 const b=document.createElement("button");
-b.className="obtn"+(cur&&cur.id===m.id&&cur.side===side?" sel":"");
-b.innerHTML="<small>п"+side+"</small>"+(side===1?m.k1:m.k2).toFixed(2);
-b.onclick=()=>{cur={id:m.id,side,m:m.p1+" — "+m.p2,p:side===1?m.p1:m.p2,o:side===1?m.k1:m.k2};document.getElementById("sbet").textContent="матч: "+cur.m+"\nвыбор: "+cur.p+" (кф "+cur.o.toFixed(2)+")";rm();up()};
+const isel=picks.some(x=>x.eid===m.eid&&x.side===side);
+b.className="obtn"+(isel?" sel":"");
+b.innerHTML="<small>п"+side+" ("+(side===1?m.b1:m.b2)+")</small>"+k.toFixed(2)+tr;
+b.onclick=()=>{
+const idx=picks.findIndex(x=>x.eid===m.eid);
+if(idx!==-1&&picks.at(idx).side===side)picks.splice(idx,1);
+else{if(idx!==-1)picks.splice(idx,1);picks.push({eid:m.eid,side,m:m.p1+" — "+m.p2,p:side===1?m.p1:m.p2,o:k})}
+rm();up();
+};
 g.append(b);
 });
 c.append(i,g);l.append(c);
@@ -152,78 +203,172 @@ c.append(i,g);l.append(c);
 }
 function add(v){const i=document.getElementById("bamt");i.value=Math.min(bal,(+i.value||0)+v);up()}
 function allin(){document.getElementById("bamt").value=bal;up()}
+function setkelly(){if(kellyamt>0){document.getElementById("bamt").value=Math.min(bal,kellyamt);up()}else alert("сначала выбери свою оценку шансов в купоне!")}
 document.getElementById("bamt").oninput=up;
-function up(){const a=+document.getElementById("bamt").value||0;document.getElementById("pwin").textContent=cur&&a>0?Math.round(a*cur.o)+" монет":"0 монет"}
+function up(){
+const sb=document.getElementById("sbet"),ct=document.getElementById("ctype"),vp=document.getElementById("valpanel");
+if(!picks.length){
+sb.textContent="выбери один или несколько матчей (экспресс)";ct.textContent="ординар";vp.classList.add("hidden");
+document.getElementById("pwin").textContent="0 монет";return;
+}
+ct.textContent=picks.length>1?"экспресс ("+picks.length+")":"ординар";
+let totodd=1,lines=new Array();
+picks.forEach(x=>{totodd*=x.o;lines.push("• "+x.m+" → "+x.p+" ("+x.o.toFixed(2)+")")});
+sb.textContent=lines.join("\n")+"\nобщий коэффициент: "+totodd.toFixed(2);
+vp.classList.remove("hidden");
+
+const mp=+document.getElementById("myprob").value;
+const vo=document.getElementById("valout");
+kellyamt=0;
+if(mp>0){
+const ev=(totodd*mp)-1;
+if(ev>0){
+const kf=((ev)/(totodd-1))/4;
+kellyamt=Math.max(10,Math.round(bal*kf));
+vo.innerHTML="<b style='color:#00cd5a'>перевес есть (+"+(ev*100).toFixed(1)+"%)</b> • ставка по келли: <b>"+kellyamt+" монет</b>";
+}else{
+vo.innerHTML="<b style='color:#ff6b81'>перевеса нет ("+(ev*100).toFixed(1)+"%)</b> • коэффициент занижен конторой";
+}
+}else{vo.textContent="выбери свою оценку вероятности выше, чтобы проверить выгоду"}
+
+const a=+document.getElementById("bamt").value||0;
+document.getElementById("pwin").textContent=a>0?totodd.toFixed(2)+" / "+Math.round(a*totodd)+" монет":"кф "+totodd.toFixed(2);
+}
+
 function bet(){
 const a=+document.getElementById("bamt").value;
-if(!cur)return alert("выбери коэффициент!");
+if(!picks.length)return alert("выбери хотя бы один матч!");
 if(!a||a<=0||a>bal)return alert("проверь сумму ставки");
 bal-=a;document.getElementById("bal").textContent=bal;
 const d=new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-bets.unshift({id:Date.now(),d,m:cur.m,p:cur.p,o:cur.o,a,pay:0,st:"ожидает"});
-save();cur=null;document.getElementById("sbet").textContent="ставка сохранена!";document.getElementById("bamt").value="";rm();up();rh();rl();
+let totodd=1;picks.forEach(x=>totodd*=x.o);
+bets.unshift({id:Date.now(),d,type:picks.length>1?"экспресс":"ординар",legs:picks.map(x=>({eid:x.eid,m:x.m,p:x.p,o:x.o,st:"ожидает",sc:""})),o:+totodd.toFixed(2),a,pay:0,st:"ожидает"});
+save();picks=new Array();document.getElementById("bamt").value="";rm();up();rh();rl();
 }
-function setm(id,w){
-const b=bets.find(x=>x.id===id);if(!b||b.st!=="ожидает")return;
-b.st=w?"выигрыш":"проигрыш";b.pay=w?Math.round(b.a*b.o):0;if(w)bal+=b.pay;
-save();document.getElementById("bal").textContent=bal;rh();rl();
-}
-async function calcres(){
-if(!bets.some(b=>b.st==="ожидает"))return alert("нет активных ставок");
-alert("отметь реальный итог матча кнопками «выиграла» или «проиграла» прямо внутри купона ниже!");
-}
+
 function rh(){
-const h=document.getElementById("hlist");h.replaceChildren();
-let w=0,l=0,p=0,net=0;
-bets.forEach(b=>{if(b.st==="выигрыш"){w++;net+=b.pay-b.a}else if(b.st==="проигрыш"){l++;net-=b.a}else p++});
-const st=document.createElement("div");st.className="sbox2";st.style.marginTop="8px";
-st.textContent="всего ставок: "+bets.length+" • побед: "+w+" • поражений: "+l+" • в игре: "+p+"\nитог: "+(net>0?"+":"")+net+" монет";
-h.append(st);
+const h=document.getElementById("hlist"),ps=document.getElementById("pstats");
+h.replaceChildren();
+let w=0,l=0,p=0,net=0,sabW=0,sabL=0,andW=0,andL=0;
+bets.forEach(b=>{
+if(b.st==="выигрыш"){w++;net+=b.pay-b.a}else if(b.st==="проигрыш"){l++;net-=b.a}else p++;
+b.legs.forEach(lg=>{
+const pl=lg.p.toLowerCase();
+if(pl.includes("sabalenka")||pl.includes("соболенко")){if(lg.st==="выигрыш")sabW++;if(lg.st==="проигрыш")sabL++}
+if(pl.includes("andreeva")||pl.includes("андреева")){if(lg.st==="выигрыш")andW++;if(lg.st==="проигрыш")andL++}
+});
+});
+ps.textContent="всего купонов: "+bets.length+" (побед: "+w+", поражений: "+l+", в игре: "+p+")\nчистый итог: "+(net>0?"+":"")+net+" монет\nсоболенко: "+sabW+"W / "+sabL+"L • андреева: "+andW+"W / "+andL+"L";
+
 if(bets.length){
-const rb=document.createElement("button");rb.className="rbtn";rb.textContent="очистить историю и банк";
-rb.onclick=()=>{if(confirm("сбросить всё?")){bal=10000;bets=[];save();document.getElementById("bal").textContent=bal;rh();rl()}};
+const rb=document.createElement("button");rb.className="rbtn";rb.textContent="сбросить банк и историю";
+rb.onclick=()=>{if(confirm("очистить все ставки и вернуть 10000 монет?")){bal=10000;bets=new Array();save();document.getElementById("bal").textContent=bal;rh();rl()}};
 h.append(rb);
 }
 bets.forEach(b=>{
 const d=document.createElement("div");d.className="hitem"+(b.st==="выигрыш"?" win":b.st==="проигрыш"?" lose":"");
-d.textContent="["+b.d+"] "+b.m+"\nвыбор: "+b.p+" (кф "+b.o.toFixed(2)+") • "+b.a+" мон.\nстатус: "+b.st+(b.st==="выигрыш"?" (+"+b.pay+")":"");
-if(b.st==="ожидает"){
-const r=document.createElement("div");r.className="chips";r.style.marginTop="6px";
-const bw=document.createElement("button");bw.className="cbtn";bw.style.background="#00cd5a";bw.style.color="#1b0029";bw.textContent="выиграла";bw.onclick=()=>setm(b.id,true);
-const bl=document.createElement("button");bl.className="cbtn";bl.style.background="#ff4d6d";bl.textContent="проиграла";bl.onclick=()=>setm(b.id,false);
-r.append(bw,bl);d.append(r);
-}
-h.append(d);
+let desc="["+b.d+"] "+b.type+" • кф "+b.o+" • ставка "+b.a+" мон.\n";
+b.legs.forEach(lg=>{desc+="• "+lg.m+" → "+lg.p+" ("+lg.st+(lg.sc?", "+lg.sc:"")+")\n"});
+desc+="итог купона: "+b.st+(b.st==="выигрыш"?" (+"+b.pay+" мон.)":"");
+d.textContent=desc;h.append(d);
 });
 }
+
 function rl(){
 const b=document.getElementById("lboard");b.replaceChildren();
-const ab=bets.find(x=>x.st==="ожидает"&&(x.m.includes("андреева")||x.m.includes("свёртек")));
-b.innerHTML="<div class='ltop'><div><span class='lbadge'>live корт</span> <b style='margin-left:8px;font-size:14px'>табло матчей wta</b></div><button class='cbtn' style='flex:none;padding:5px 10px' onclick='dp=(dp+1)%5;rl()'>счёт</button></div>";
+b.innerHTML="<div class='ltop'><div><span class='lbadge'>live корт</span> <b style='margin-left:8px;font-size:14px'>реальный счёт wta</b></div><span style='font-size:11px;color:#00cd5a'>автообновление 60с</span></div>";
+if(!livegames.length){
+const e=document.createElement("div");e.className="srow";
+e.innerHTML="<div><div style='font-size:13px;color:#d8c8e3'>сейчас нет матчей соболенко или андреевой в прямом эфире</div></div>";
+b.append(e);return;
+}
+livegames.forEach(g=>{
+const ab=bets.find(x=>x.st==="ожидает"&&x.legs.some(lg=>lg.eid===g.eid));
 const r=document.createElement("div");r.className="srow";
 if(ab){r.style.border="2px solid #00cd5a";r.style.background="rgba(0,205,90,.16)"}
-r.innerHTML="<div><small style='color:#e5ff00;font-weight:bold'>демо-эфир • инчхон"+(ab?" • твоя ставка: "+ab.p:"")+"</small><div style='font-weight:bold'>мирра андреева ● — ига свёртек</div></div><div class='sets'><span class='sbox'>6:4</span><span class='sbox'>3:2</span><span class='pbox'>"+pts[dp]+" : 15</span></div>";
+r.innerHTML="<div><small style='color:#00cd5a;font-weight:bold'>"+g.t+(ab?" • твоя ставка в игре":"")+"</small><div style='font-weight:bold'>"+g.p1+" — "+g.p2+"</div></div><div class='sets'><span class='sbox'>"+g.s1+" : "+g.s2+"</span></div>";
 b.append(r);
+});
 }
-async function loadapi(){
-  const s=document.getElementById("astat");s.textContent="поиск матчей wta...";
-  try{
-    const host=["api","the-odds-api","com"].join(".");
-    const base="https://"+host+"/v4/sports/";
-    const r=await fetch(base+"?apiKey="+ak);if(!r.ok)throw 0;
-    const sp=(await r.json()).filter(x=>x.key&&x.key.includes("tennis_wta")&&x.active);
-    let ld=[];
-    for(const x of sp){
-      const or=await fetch(base+x.key+"/odds/?apiKey="+ak+"&regions=eu,uk,us&markets=h2h");
-      if(or.ok)(await or.json()).forEach(g=>{
-        const o=g.bookmakers?.[0]?.markets?.[0]?.outcomes;
-        if(o?.length>=2)ld.push({id:ld.length+100,t:x.title.toLowerCase(),s:new Date(g.commence_time).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),p1:o[0].name.toLowerCase(),p2:o[1].name.toLowerCase(),k1:o[0].price,k2:o[1].price});
-      });
-    }
-    ms=ld.length?ld:fb.slice();
-    s.textContent=ld.length?"онлайн: загружено матчей ("+ld.length+")":"api подключен (в туре пауза) — показаны матчи 25–26 декабря";
-  }catch(e){ms=fb.slice();s.textContent="показаны ближайшие матчи 25–26 декабря"}
-  rm();
+
+async function syncall(){
+const s=document.getElementById("astat");s.textContent="поиск лучших коэффициентов для соболенко и андреевой...";
+try{
+const r=await fetch(base+"?apiKey="+ak+"&all=true");
+if(!r.ok)throw new Error("ошибка "+r.status);
+const allsp=await r.json();
+const activesp=allsp.filter(x=>x.key&&x.key.includes("tennis_wta")&&x.active);
+const prevcnt=ms.length;
+let loadedodds=new Array();
+
+for(const sp of activesp){
+const or=await fetch(base+sp.key+"/odds/?apiKey="+ak+"&regions=eu,uk,us&markets=h2h");
+if(or.ok){
+const games=await or.json();
+games.forEach(g=>{
+const ts=new Date(g.commence_time).getTime();
+const p1=g.home_team.toLowerCase(),p2=g.away_team.toLowerCase();
+if(istarget(p1)||istarget(p2)){
+let best1=0,best2=0,b1="",b2="";
+(g.bookmakers||new Array()).forEach(bm=>{
+const mkt=bm.markets&&bm.markets.at(0);
+const out=(mkt&&mkt.outcomes)||new Array();
+out.forEach(o=>{
+if(o.name.toLowerCase()===p1&&o.price>best1){best1=o.price;b1=bm.title.toLowerCase()}
+if(o.name.toLowerCase()===p2&&o.price>best2){best2=o.price;b2=bm.title.toLowerCase()}
+});
+});
+if(best1>1&&best2>1){
+if(!initodds[g.id+"_1"])initodds[g.id+"_1"]=best1;
+if(!initodds[g.id+"_2"])initodds[g.id+"_2"]=best2;
+const dt=new Date(ts).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+loadedodds.push({eid:g.id,ts,t:sp.title.toLowerCase(),s:"начало: "+dt+" • лучший кф рынка",p1,p2,k1:best1,k2:best2,b1,b2});
+}
+}
+});
+}
+}
+if(watch&&loadedodds.length>prevcnt){
+beep();
+if("Notification"in window&&Notification.permission==="granted")new Notification("wta lab: появился новый матч!",{body:loadedodds.at(0).p1+" — "+loadedodds.at(0).p2});
+}
+ms=loadedodds;save();rm();
+
+let newlive=new Array(),settledany=false;
+for(const sp of activesp){
+const sr=await fetch(base+sp.key+"/scores/?apiKey="+ak+"&daysFrom=3");
+if(sr.ok){
+(await sr.json()).forEach(it=>{
+const sc=it.scores;
+if(sc&&sc.length>=2){
+const p1=sc.at(0).name.toLowerCase(),p2=sc.at(1).name.toLowerCase();
+const s1=sc.at(0).score??"0",s2=sc.at(1).score??"0";
+if(!it.completed){
+if(istarget(p1)||istarget(p2))newlive.push({eid:it.id,t:sp.title.toLowerCase(),p1,p2,s1,s2});
+}else{
+const winname=(+s1)>(+s2)?p1:p2,scoretxt=p1+" "+s1+":"+s2+" "+p2;
+bets.forEach(b=>{
+if(b.st==="ожидает"){
+b.legs.forEach(lg=>{
+if(lg.st==="ожидает"&&(lg.eid===it.id||(lg.m.includes(p1)&&lg.m.includes(p2)))){
+settledany=true;lg.sc=scoretxt;
+lg.st=(winname.includes(lg.p)||lg.p.includes(winname))?"выигрыш":"проигрыш";
+}
+});
+if(b.legs.some(lg=>lg.st==="проигрыш")){b.st="проигрыш";b.pay=0}
+else if(b.legs.every(lg=>lg.st==="выигрыш")){b.st="выигрыш";b.pay=Math.round(b.a*b.o);bal+=b.pay}
+}
+});
+}
+}
+});
+}
+}
+livegames=newlive;rl();
+if(settledany){save();document.getElementById("bal").textContent=bal;rh()}
+const fut=ms.filter(m=>m.ts>Date.now()).length;
+s.textContent="фильтр: соболенко & андреева • матчей: "+fut+" • в эфире: "+livegames.length;
+}catch(e){s.textContent="ошибка связи с api ("+e.message+")"}
 }
 
 function gcd(a,b){return b?gcd(b,a%b):a}
@@ -237,13 +382,35 @@ document.getElementById("bp1").style.width=pc1+"%";document.getElementById("bp1"
 document.getElementById("bp2").style.width=(100-pc1)+"%";document.getElementById("bp2").textContent="п2 ("+(n2/d2)+"/"+(100/d2)+")";
 o.textContent="• маржа букмекера: "+m.toFixed(2)+"%\n• шанс п1: "+(n1/d1)+"/"+(100/d1)+" (честный кф "+(1/p1).toFixed(2)+")\n• шанс п2: "+(n2/d2)+"/"+(100/d2)+" (честный кф "+(1/p2).toFixed(2)+")";
 }
+function renderquiz(){
+const q=document.getElementById("quizbox");if(!q)return;
+const tasks=new Array(
+{q:"задача 1: букмекер дал равные кф 1.90 и 1.90. какая комиссия (маржа) заложена?",opts:new Array("0%","5.26%","10%"),ans:1},
+{q:"задача 2: на победу андреевой дают кф 2.20, а ты оцениваешь её шанс как 1/2 (50%). выгодна ли ставка?",opts:new Array("да, перевес +10%","нет, ставка в минус"),ans:0}
+);
+q.replaceChildren();
+tasks.forEach(t=>{
+const d=document.createElement("div");d.style.marginBottom="14px";
+const title=document.createElement("b");title.textContent=t.q;
+d.append(title);
+t.opts.forEach((op,idx)=>{
+const b=document.createElement("button");b.className="qopt";b.textContent=op;
+b.onclick=()=>{b.classList.add(idx===t.ans?"ok":"no")};
+d.append(b);
+});
+q.append(d);
+});
+}
 function sw(t){
 document.getElementById("v-line").classList.toggle("hidden",t!=="line");
 document.getElementById("v-acad").classList.toggle("hidden",t!=="acad");
 document.getElementById("t-line").classList.toggle("active",t==="line");
 document.getElementById("t-acad").classList.toggle("active",t==="acad");
 }
-load();rm();cb();loadapi();
+
+load();cb();syncall();
+setInterval(syncall,60000);
 </script>
 </body>
 </html>
+
